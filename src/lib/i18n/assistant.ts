@@ -1,0 +1,53 @@
+import { dictionary } from ".";
+
+export const assistant = dictionary({
+  ar: {
+    title: "مساعد زِرّ",
+    intro: "اكتب اللي محتاجه بكلامك العادي. هرد عليك من كتالوج المتجر وسياساته بس.",
+    placeholder: "مثلًا: لابتوب خفيف تحت 40 ألف",
+    inputLabel: "رسالتك",
+    send: "إرسال",
+    stop: "إيقاف",
+    restart: "محادثة جديدة",
+    thinking: "بيدوّر في الكتالوج…",
+    basic: "وضع أساسي بدون ذكاء اصطناعي. الإجابات من بيانات المتجر مباشرة.",
+    basicLimit: "وصلت لحد الرسائل الذكية حاليًا، فالإجابات من بيانات المتجر مباشرة.",
+    basicError: "المساعد الذكي مش متاح دلوقتي، فالإجابة من بيانات المتجر مباشرة.",
+    failed: "الرسالة ما وصلتش. جرّب تاني.",
+    tooMany: "رسائل كتير في وقت قصير. جرّب بعد شوية.",
+    retry: "حاول تاني",
+    you: "أنت",
+    versus: "المقارنة",
+    price: "السعر",
+    human: "كلم شخص",
+    privacy: "المساعد ممكن يغلط. راجع السعر والتوفر في صفحة المنتج قبل ما تطلب.",
+    order: "طلب",
+  },
+  en: {
+    title: "Zirr assistant",
+    intro: "Say what you need in your own words. Answers come only from the store's catalog and policies.",
+    placeholder: "For example: a light laptop under 40,000",
+    inputLabel: "Your message",
+    send: "Send",
+    stop: "Stop",
+    restart: "New conversation",
+    thinking: "Looking through the catalog…",
+    basic: "Basic mode, without AI. Answers come straight from the store's data.",
+    basicLimit: "You have reached the AI message limit for now, so answers come straight from the store's data.",
+    basicError: "The AI is not available right now, so this answer comes straight from the store's data.",
+    failed: "The message did not go through. Try again.",
+    tooMany: "Too many messages in a short time. Try again in a while.",
+    retry: "Try again",
+    you: "You",
+    versus: "Comparison",
+    price: "Price",
+    human: "Contact a person",
+    privacy: "The assistant can be wrong. Check price and stock on the product page before you order.",
+    order: "Order",
+  },
+});
+
+export const orderStatus = dictionary({
+  ar: { pending: "قيد المراجعة", confirmed: "تم التأكيد", processing: "جاري التجهيز", shipped: "في الطريق", delivered: "تم التوصيل", cancelled: "ملغي", refunded: "تم الاسترجاع" },
+  en: { pending: "Pending", confirmed: "Confirmed", processing: "Processing", shipped: "Shipped", delivered: "Delivered", cancelled: "Cancelled", refunded: "Refunded" },
+});

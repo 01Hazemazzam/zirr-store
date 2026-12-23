@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sea: var(--sea);
+  --color-sea-soft: var(--sea-soft);
+  --color-coral: var(--coral);
+  --color-wall: var(--wall);
+  --color-oak: var(--oak);
+  --color-leaf: var(--leaf);
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --font-sans: var(--font-body);
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #ffffff;
+  --foreground: #10202b;
+  --card: #ffffff;
+  --card-foreground: #10202b;
+  --popover: #ffffff;
+  --popover-foreground: #10202b;
+  --primary: #10202b;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2f4;
+  --secondary-foreground: #10202b;
+  --muted: #f3f6f7;
+  --muted-foreground: #51626d;
+  --accent: #e3eff7;
+  --accent-foreground: #0a4f83;
+  --destructive: #b3261e;
+  --border: #dbe2e6;
+  --input: #8496a1;
+  --ring: #0a5a94;
+  /* Taken from the room pictures: the screen's blue and coral, the wall, the desk, the plant. */
+  --sea: #0a5a94;
+  --sea-soft: #e3eff7;
+  --coral: #b93c26;
+  --wall: #e6dacd;
+  --oak: #f0dfcd;
+  --leaf: #2c6b4b;
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html { scroll-padding-top: 6rem; -webkit-text-size-adjust: 100%; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-body), system-ui, sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  :lang(ar) { letter-spacing: 0 !important; }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button:not(:disabled), [role="button"]:not(:disabled), label[for], summary { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+  ::selection { background: #bcdcf2; color: #10202b; }
+}
+
+@layer utilities {
+  .wrap { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
+  .no-bar { scrollbar-width: none; }
+  .no-bar::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@layer components {
+  .assistant-panel { transition: transform 0.45s var(--ease-out-soft), opacity 0.3s, overlay 0.45s allow-discrete, display 0.45s allow-discrete; transform: translateX(2rem); opacity: 0; }
+  [dir="rtl"] .assistant-panel { transform: translateX(-2rem); }
+  .assistant-panel[open], [dir="rtl"] .assistant-panel[open] { transform: none; opacity: 1; }
+  @starting-style {
+    .assistant-panel[open] { transform: translateX(2rem); opacity: 0; }
+    [dir="rtl"] .assistant-panel[open] { transform: translateX(-2rem); opacity: 0; }
   }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }

@@ -6,7 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "next typegen && tsc --noEmit",
+    "db:start": "supabase start --ignore-health-check -x studio,logflare,vector,realtime,imgproxy,edge-runtime,supavisor,mailpit,postgres-meta",
+    "db:stop": "supabase stop",
+    "db:reset": "supabase db reset && pnpm setup:local",
+    "setup:local": "tsx scripts/setup-local.ts",
+    "staff": "tsx scripts/create-staff.ts",
+    "types": "supabase gen types typescript --local --schema public > src/lib/database.types.ts",
+    "test": "vitest run --project unit",
+    "test:db": "vitest run --project db",
+    "test:e2e": "playwright test"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.148",
@@ -29,14 +39,20 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^10",
     "eslint-config-next": "16.5.3",
+    "prettier": "^3.10.3",
+    "sharp": "^0.35.6",
     "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "tsx": "^4.23.16",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
   },
-  "packageManager": "pnpm@11.7.0"
+  "packageManager": "pnpm@11.7.0",
+  "type": "module"
 }

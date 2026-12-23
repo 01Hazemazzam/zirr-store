@@ -20,8 +20,9 @@ def slotcut(w,h,dep,loc,rot,m):
 def alu(color,rough):
     m=mat('alu',color,metal=1,rough=rough);n=m.node_tree.nodes;l=m.node_tree.links;b=P(m)
     tc=n.new('ShaderNodeTexCoord');z=n.new('ShaderNodeTexNoise');z.inputs['Scale'].default_value=260;z.inputs['Detail'].default_value=2;l.new(tc.outputs['Object'],z.inputs[0]);u=n.new('ShaderNodeBump');u.inputs['Strength'].default_value=.05;u.inputs['Distance'].default_value=.0012;l.new(z.outputs[0],u.inputs['Height']);l.new(u.outputs[0],b.inputs['Normal'])
-    mr=n.new('ShaderNodeMapRange');mr.inputs[3].default_value=rough-.03;mr.inputs[4].default_value=rough+.04;z2=n.new('ShaderNodeTexNoise');z2.inputs['Scale'].default_value=3;l.new(tc.outputs['Object'],z2.inputs[0]);l.new(z2.outputs[0],mr.inputs[0]);l.new(mr.outputs[0],b.inputs['Roughness']);return m
+    mr=n.new('ShaderNodeMapRange');mr.inputs[3].default_value=rough-.006;mr.inputs[4].default_value=rough+.008;z2=n.new('ShaderNodeTexNoise');z2.inputs['Scale'].default_value=3;l.new(tc.outputs['Object'],z2.inputs[0]);l.new(z2.outputs[0],mr.inputs[0]);l.new(mr.outputs[0],b.inputs['Roughness']);return m
 def laptop2(img,body='#c9cbcd',es=1.0,open_=110,rough=.3,W=3.126,D=2.212):
+    import kit;kit.SEG=40
     root=bpy.data.objects.new('laptop',None);bpy.context.collection.objects.link(root);col=[]
     T=.112;F=.018;top=F+T
     A=alu(body,rough);dark=mat('dark','#050506',rough=.6);blk=mat('blk','#0b0b0c',rough=.45)
@@ -35,7 +36,7 @@ def laptop2(img,body='#c9cbcd',es=1.0,open_=110,rough=.3,W=3.126,D=2.212):
     well=plate('w',KW+.022,KH+.022,.06,.03,dark,None,0,1,(0,kyc,top-.018+.03));cut(b,well);col.append(well)
     PW,PH=1.33,.80;py=-D/2+.055+PH/2
     pg=plate('pg',PW+.008,PH+.008,.03,.036,dark,None,0,1,(0,py,top-.006+.015));cut(b,pg);col.append(pg)
-    bm=bmesh.new();bmesh.ops.create_uvsphere(bm,u_segments=96,v_segments=48,radius=1,matrix=Matrix.Translation((0,-D/2-.012,top+.022))@Matrix.Diagonal((.36,.062,.052,1)));me=bpy.data.meshes.new('nt');bm.to_mesh(me);bm.free();me.materials.append(A);nt=bpy.data.objects.new('nt',me);bpy.context.collection.objects.link(nt);cut(b,nt);col.append(nt)
+    bm=bmesh.new();bmesh.ops.create_uvsphere(bm,u_segments=96,v_segments=48,radius=1,matrix=Matrix.Translation((0,-D/2-.018,top+.020))@Matrix.Diagonal((.31,.046,.036,1)));me=bpy.data.meshes.new('nt');bm.to_mesh(me);bm.free();me.materials.append(A);nt=bpy.data.objects.new('nt',me);bpy.context.collection.objects.link(nt);cut(b,nt);col.append(nt)
     hg=plate('hgcut',W*.80,.10,.09,.02,dark,None,0,1,(0,D/2-.02,top));cut(b,hg);col.append(hg)
     R=(math.pi/2,0,math.pi/2);pz=F+T*.56
     for y in(.62,.44):                        # left: two slots, audio
@@ -47,14 +48,18 @@ def laptop2(img,body='#c9cbcd',es=1.0,open_=110,rough=.3,W=3.126,D=2.212):
     for c in col:bpy.data.objects.remove(c)
     for x,y in((-W/2+.045,.62),(-W/2+.045,.44),(W/2-.045,.62)):   # connector tongues
         o=plate('tg',.058,.007,.05,.003,blk,root,0,1,(x,y,pz));o.rotation_euler=R
+    lin_=mat('port','#8d9095',metal=1,rough=.35);o=plate('hdl',.118,.018,.06,.003,blk,root,0,1,(W/2-.05,.36,pz+.004));o.rotation_euler=R
+    for q,(dw,dh,oy,oz) in enumerate(((.146,.005,0,.0215),(.146,.005,0,-.0215),(.005,.046,.0715,0),(.005,.046,-.0715,0))):
+        o=plate('hdf',dw,dh,.05,.0015,lin_,root,0,1,(W/2-.032,.36+oy,pz+oz));o.rotation_euler=R
     # deck speaker holes through shader
     uvxy(b,-W/2,-D/2,W,D)
     A2=A;n=A2.node_tree.nodes;l=A2.node_tree.links;h=img_node(A2,'holes.png');h.extension='CLIP';g=n.new('ShaderNodeNewGeometry');s=n.new('ShaderNodeSeparateXYZ');l.new(g.outputs['Normal'],s.inputs[0]);k=n.new('ShaderNodeMath');k.operation='GREATER_THAN';k.inputs[1].default_value=.9;l.new(s.outputs[2],k.inputs[0]);ml=n.new('ShaderNodeMath');ml.operation='MULTIPLY';l.new(h.outputs[0],ml.inputs[0]);l.new(k.outputs[0],ml.inputs[1])
     bk=n.new('ShaderNodeBsdfDiffuse');bk.inputs[0].default_value=(.004,.004,.004,1);mx=n.new('ShaderNodeMixShader');o=next(z for z in n if z.type=='OUTPUT_MATERIAL');l.new(ml.outputs[0],mx.inputs[0]);l.new(P(A2).outputs[0],mx.inputs[1]);l.new(bk.outputs[0],mx.inputs[2]);l.new(mx.outputs[0],o.inputs[0])
     # keys
-    K=mat('key','#0a0a0b',rough=.42,spec=.45);n=K.node_tree.nodes;l=K.node_tree.links;t=img_node(K,'legend.png');t.interpolation='Cubic';mixc=n.new('ShaderNodeMix');mixc.data_type='RGBA';ci=[i for i in mixc.inputs if i.type=='RGBA'];co=[i for i in mixc.outputs if i.type=='RGBA'][0];ci[0].default_value=lin('#0c0c0d');ci[1].default_value=lin('#e9ebee');l.new(t.outputs[0],mixc.inputs[0]);l.new(co,P(K).inputs['Base Color']);l.new(co,P(K).inputs['Emission Color']);em=n.new('ShaderNodeMath');em.operation='MULTIPLY';em.inputs[1].default_value=.22;l.new(t.outputs[0],em.inputs[0]);l.new(em.outputs[0],P(K).inputs['Emission Strength'])
+    K=mat('key','#0a0a0b',rough=.42,spec=.45);n=K.node_tree.nodes;l=K.node_tree.links;t=img_node(K,'legend.png');t.interpolation='Cubic';mixc=n.new('ShaderNodeMix');mixc.data_type='RGBA';ci=[i for i in mixc.inputs if i.type=='RGBA'];co=[i for i in mixc.outputs if i.type=='RGBA'][0];ci[0].default_value=lin('#0c0c0d');ci[1].default_value=lin('#dfe2e6');l.new(t.outputs[0],mixc.inputs[0]);l.new(co,P(K).inputs['Base Color']);l.new(co,P(K).inputs['Emission Color']);em=n.new('ShaderNodeMath');em.operation='MULTIPLY';em.inputs[1].default_value=.0;l.new(t.outputs[0],em.inputs[0]);l.new(em.outputs[0],P(K).inputs['Emission Strength'])
     tc=n.new('ShaderNodeTexCoord');z=n.new('ShaderNodeTexNoise');z.inputs['Scale'].default_value=420;l.new(tc.outputs['Object'],z.inputs[0]);bu=n.new('ShaderNodeBump');bu.inputs['Strength'].default_value=.12;bu.inputs['Distance'].default_value=.001;l.new(z.outputs[0],bu.inputs['Height']);l.new(bu.outputs[0],P(K).inputs['Normal'])
     gap=.0265;rows=json.load(open(os.path.join(HERE,'keys.json')));kz=top-.018+.0125
+    kit.SEG=10
     def key(x,y,w,h,name='k'):
         o=plate(name,w,h,.021,.021,K,root,.0045,4,(0,0,0));me=o.data;me.transform(Matrix.Translation((x,y,0)))
         co=np.empty(len(me.vertices)*3,np.float32);me.vertices.foreach_get('co',co);co=co.reshape(-1,3);hi=co[:,2]>.0104;co[hi,2]-=.0  # flat cap
@@ -70,6 +75,7 @@ def laptop2(img,body='#c9cbcd',es=1.0,open_=110,rough=.3,W=3.126,D=2.212):
             else:key(x+w*u/2,y,ww,hh)
             x+=w*u
     padm=alu(body,rough+.06);plate('pad',PW,PH,.02,.033,padm,root,.0025,3,(0,py,top-.0112))
+    kit.SEG=40
     ft=mat('ft','#17181a',rough=.8)
     for x in(-1.25,1.25):
         for y in(-.85,.85):
@@ -81,9 +87,10 @@ def laptop2(img,body='#c9cbcd',es=1.0,open_=110,rough=.3,W=3.126,D=2.212):
     gask=mat('gask','#0a0a0b',rough=.7);plate('gasket',W-.020,H-.020,.006,.106,gask,lid,.002,2,(0,H/2+.005,LT/2+.0015))
     gl=mat('glass','#010102',rough=.045,spec=.5);plate('glass',W-.034,H-.034,.004,.099,gl,lid,.0015,3,(0,H/2+.005,LT/2+.0045))
     sw=W-.034-.076;sh=sw/1.6;sy=H-.012-.062-sh/2
-    s=screen('scr',sw,sh,os.path.join(HERE,img),es,lid,(0,sy,LT/2+.0062),.035);P(s.data.materials[0]).inputs['Roughness'].default_value=.06;P(s.data.materials[0]).inputs['Specular IOR Level'].default_value=.35
+    s=screen('scr',sw,sh,os.path.join(HERE,img),es,lid,(0,sy,LT/2+.0062),.035);P(s.data.materials[0]).inputs['Roughness'].default_value=.10;P(s.data.materials[0]).inputs['Specular IOR Level'].default_value=.16
     for r_,m_,dz in((.0125,mat('camr','#08090c',rough=.2),.0071),(.0065,mat('caml','#0a1424',rough=.02,coat=1),.0078)):
         me=bpy.data.meshes.new('cm');bm=bmesh.new();bmesh.ops.create_circle(bm,cap_ends=True,segments=40,radius=r_);bm.to_mesh(me);bm.free();o=obj('cam',me,m_,lid);o.location=(0,sy+sh/2+.028,LT/2+dz)
+    kit.SEG=16
     bm=bmesh.new();bmesh.ops.create_cone(bm,cap_ends=True,segments=48,radius1=.040,radius2=.040,depth=W*.785,matrix=Matrix.Rotation(math.pi/2,4,'Y'));me=bpy.data.meshes.new('hinge');bm.to_mesh(me);bm.free();smooth(me);o=obj('hinge',me,mat('hgm','#141516',rough=.42,metal=.3),root);o.location=(0,D/2-.038,top-.012)
     return root
 def pbr(name,folder,scale,rot=0,rmul=1.0,tint=None,nstr=1,coord='Object'):

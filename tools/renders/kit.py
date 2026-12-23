@@ -33,12 +33,13 @@ def obj(name,me,m,parent=None):
     return o
 def smooth(me,a=35):
     me.polygons.foreach_set('use_smooth',[True]*len(me.polygons));me.set_sharp_from_angle(angle=math.radians(a))
+SEG=16
 def plate(name,w,h,t,r,m,parent=None,bev=.01,seg=4,loc=(0,0,0)):
     """rounded-rectangle slab in XY, thickness t along Z, centred"""
     bm=bmesh.new();vs=[]
     for cx,cy,a0 in((w/2-r,h/2-r,0),(-w/2+r,h/2-r,90),(-w/2+r,-h/2+r,180),(w/2-r,-h/2+r,270)):
-        for k in range(17):
-            a=math.radians(a0+k*90/16);vs.append(bm.verts.new((cx+math.cos(a)*r,cy+math.sin(a)*r,-t/2)))
+        for k in range(SEG+1):
+            a=math.radians(a0+k*90/SEG);vs.append(bm.verts.new((cx+math.cos(a)*r,cy+math.sin(a)*r,-t/2)))
     f=bm.faces.new(vs);e=bmesh.ops.extrude_face_region(bm,geom=[f]);bmesh.ops.translate(bm,vec=(0,0,t),verts=[v for v in e['geom'] if isinstance(v,bmesh.types.BMVert)])
     bmesh.ops.recalc_face_normals(bm,faces=bm.faces)
     if bev:

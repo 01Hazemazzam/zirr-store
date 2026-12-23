@@ -8,7 +8,7 @@ for a in 'potted_plant_04 potted_plant_02 ceramic_vase_04 ceramic_vase_01 decora
     b=files(a)['blend']['2k']['blend'];get(b['url'],f'ph/{a}/{a}.blend')
     for k,v in b['include'].items():get(v['url'],f'ph/{a}/{k}')
     print(a,len(b['include']))
-for a in 'oak_veneer_05 smoked_walnut_veneer white_stucco rough_linen'.split():
+for a in 'oak_veneer_03 oak_veneer_05 smoked_walnut_veneer white_stucco rough_linen'.split():
     f=files(a)
     for m in('Diffuse','Rough','nor_gl'):
         if m in f:get(f[m]['4k']['jpg']['url'],f'ph/{a}/{m}.jpg')
