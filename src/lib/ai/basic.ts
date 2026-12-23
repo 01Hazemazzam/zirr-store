@@ -31,7 +31,7 @@ export function readBudget(text: string): number | undefined {
   const s = normalize(text).replace(/(\d)[,،](?=\d{3})/g, "$1");
   const k = /(\d+(?:\.\d+)?)\s*(?:الف|k\b|thousand)/.exec(s);
   if (k) return Math.round(Number(k[1]) * 1000);
-  const n = /(?<![a-z-]\s?|\d)(\d{4,6})(?!\d)/.exec(s);
+  const n = /(?<![a-z\d-]|zr\s)(\d{4,6})(?!\d)/.exec(s);
   return n ? Number(n[1]) : undefined;
 }
 
