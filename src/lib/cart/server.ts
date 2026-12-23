@@ -19,7 +19,8 @@ async function remember(token: string) {
 export async function ensureCart(): Promise<string> {
   const db = systemDb();
   const [token, viewer] = [await cartToken(), await getViewer()];
-  if (viewer) {
+  // The demo admin account is shared by every visitor, so it shops as a guest.
+  if (viewer && viewer.role !== "demo_admin") {
     const { data, error } = await db.rpc("cart_claim", { p_token: token ?? crypto.randomUUID(), p_user: viewer.id });
     if (error || !data) throw new Error(`cart_claim: ${error?.message}`);
     if (data !== token) await remember(data);

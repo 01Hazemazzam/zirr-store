@@ -5,7 +5,7 @@ import type { Database } from "../database.types";
 
 /**
  * Bypasses row level security. Only for work a visitor cannot do alone:
- * guest carts, placing orders, a guest order opened by its private token, and rate limits.
+ * guest carts, placing orders, a guest order opened by its private token, rate limits, and reading the role of a confirmed user.
  */
 export function systemDb() {
   const key = process.env.SUPABASE_SECRET_KEY;

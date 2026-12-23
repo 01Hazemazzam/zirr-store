@@ -18,6 +18,16 @@ Files you own: `src/app/[locale]/(shop)/account/**`, `src/components/account/**`
 
 Sign up, sign in, sign out, password reset request and new-password page, profile, change password, addresses (add, edit, delete with confirmation, default), orders list, order details with tracking timeline and cancel while allowed (`cancel_my_order`), wishlist. After sign-in call `ensureCart()` so the guest cart joins the account, and return to a safe same-site `next` path.
 
+Also:
+- The demo admin account (`role === "demo_admin"`) is shared by every visitor. Refuse every account write for it on the server (profile, password, email, addresses, wishlist, order cancel) with `read_only`, before anything is changed, and show the reason in the page. Test this, including a direct password change. Never really change that account.
+- `src/server/wishlist.ts` exists (`toggleWishlist`, `isWishlisted`). Reuse it; the toggle does not refresh the wishlist page yet.
+- `ensureCart()` after sign-in, `forgetCart()` on sign-out (`src/lib/cart/server.ts`).
+- Reuse `phone` in `src/lib/validation.ts`, `src/lib/governorates.ts`, `src/components/shop/field.tsx`, and the look of the order page `(shop)/order/[token]`.
+- Links that already exist and must work: `/account`, `/account/login?next=`, `/account/orders`, `/account/orders/[number]`, `/account/wishlist`. Check them in the header, footer, checkout and product page.
+- Sign-in, sign-up and reset are rate limited with `hit_rate_limit`. Sign-in and reset answers must not reveal whether an email has an account.
+- Local reset emails arrive in the local mail catcher that `supabase status` names. Use it to test the whole reset flow.
+- An order number that belongs to someone else gives 404.
+
 ## C. Admin
 Files you own: `src/app/[locale]/admin/**`, `src/components/admin/**`, `src/components/ui/**` except `button.tsx`, `src/server/admin/**`, `src/lib/i18n/admin.ts`, `tests/e2e/admin.spec.ts`. The lead builds the overview and analytics screens: leave `src/app/[locale]/admin/(panel)/page.tsx`, `src/app/[locale]/admin/(panel)/analytics/**`, `src/components/analytics/**` and `src/lib/analytics/**` alone, and link to them in the navigation.
 

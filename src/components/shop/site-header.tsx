@@ -27,13 +27,13 @@ export function Logo({ locale, className }: { locale: Locale; className?: string
   );
 }
 
-function LanguageLink({ locale, className }: { locale: Locale; className?: string }) {
+function LanguageLink({ locale, className, short }: { locale: Locale; className?: string; short?: boolean }) {
   const path = usePathname();
   const query = useSearchParams().toString();
   const to = other(locale);
   return (
-    <a href={`${path.replace(/^\/(ar|en)/, `/${to}`)}${query ? `?${query}` : ""}`} lang={to} hrefLang={to} className={className}>
-      {common[locale].switchLanguage}
+    <a href={`${path.replace(/^\/(ar|en)/, `/${to}`)}${query ? `?${query}` : ""}`} lang={to} hrefLang={to} className={className} aria-label={short ? common[locale].switchLanguage : undefined}>
+      {short ? (to === "ar" ? "ع" : "EN") : common[locale].switchLanguage}
     </a>
   );
 }
@@ -60,17 +60,19 @@ export function SiteHeader({ locale, categories }: { locale: Locale; categories:
     <>
       <p className="relative z-50 bg-primary px-4 py-2 text-center text-[0.8rem] leading-snug text-primary-foreground sm:text-sm">{t.demoNotice}</p>
       <header className="pointer-events-none sticky top-0 z-50 h-0">
-        <div className="wrap pt-3 md:pt-5">
-          <div className={cn("pointer-events-auto flex h-16 items-center justify-between gap-2 rounded-full border border-white/60 bg-white/72 pe-2 ps-5 backdrop-blur-xl transition-[background-color,box-shadow] duration-500", solid && "bg-white/92 shadow-[0_10px_40px_-12px_rgb(16_32_43/0.28)]")}>
+        <div aria-hidden className={cn("absolute inset-x-0 top-0 h-20 backdrop-blur-lg [mask-image:linear-gradient(black_55%,transparent)] transition-opacity duration-500 md:h-24", solid ? "opacity-100" : "opacity-0")} />
+        <div className="wrap relative pt-3 md:pt-5">
+          <div className={cn("pointer-events-auto flex h-16 items-center justify-between gap-2 rounded-full lg:grid lg:grid-cols-[1fr_auto_1fr] border border-white/60 bg-white/72 pe-2 ps-5 backdrop-blur-xl transition-[background-color,box-shadow] duration-500", solid && "bg-white/92 shadow-[0_10px_40px_-12px_rgb(16_32_43/0.28)]")}>
             <Logo locale={locale} />
             <nav aria-label={t.shopHeading} className="hidden items-center lg:flex">
               <Link href={`/${locale}/shop`} className={link}>{t.shop}</Link>
               {categories.slice(0, 4).map((c) => <Link key={c.slug} href={`/${locale}/shop/${c.slug}`} className={link}>{pick(c, "name", locale)}</Link>)}
             </nav>
-            <div className="flex items-center">
+            <div className="flex items-center justify-end">
+              <Suspense><LanguageLink locale={locale} short className={cn(icon, "font-medium sm:hidden")} /></Suspense>
               <Suspense fallback={<span className="hidden w-20 sm:block" />}><LanguageLink locale={locale} className={cn(link, "hidden sm:block")} /></Suspense>
               <Link href={`/${locale}/shop?focus=search`} className={cn(icon, "hidden sm:inline-flex")} aria-label={t.search}><Search aria-hidden /></Link>
-              {assistant.enabled && <button type="button" className={icon} onClick={() => assistant.open()} aria-label={t.askAssistant}><MessageCircle aria-hidden /></button>}
+              {assistant.enabled && <button type="button" className={cn(icon, "xl:w-auto xl:gap-2 xl:px-3.5")} onClick={() => assistant.open()} aria-label={t.askAssistant}><MessageCircle aria-hidden /><span aria-hidden className="hidden text-[0.95rem] xl:inline">{t.assistant}</span></button>}
               <Link href={`/${locale}/account`} className={cn(icon, "hidden sm:inline-flex")} aria-label={t.account}><User aria-hidden /></Link>
               <Link href={`/${locale}/cart`} className={icon} aria-label={`${t.cart} (${count})`}>
                 <ShoppingBag aria-hidden />
@@ -82,7 +84,7 @@ export function SiteHeader({ locale, categories }: { locale: Locale; categories:
         </div>
       </header>
 
-      <dialog ref={menu} aria-label={t.menu} onClick={(e) => { if (e.target === e.currentTarget) e.currentTarget.close(); }} className="m-0 ms-auto h-dvh max-h-none w-[min(24rem,88vw)] max-w-none bg-white p-6 text-foreground backdrop:bg-foreground/40 open:flex open:flex-col">
+      <dialog ref={menu} aria-label={t.menu} onClick={(e) => { if (e.target === e.currentTarget || (e.target as Element).closest("a")) e.currentTarget.close(); }} className="m-0 ms-auto h-dvh max-h-none w-[min(24rem,88vw)] max-w-none bg-white p-6 text-foreground backdrop:bg-foreground/40 open:flex open:flex-col">
         <div className="flex items-center justify-between">
           <Logo locale={locale} />
           <button type="button" className={icon} onClick={() => menu.current?.close()} aria-label={t.close}><X aria-hidden /></button>

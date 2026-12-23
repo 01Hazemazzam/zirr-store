@@ -63,7 +63,7 @@ select pv.id, (v->>6)::numeric, now() - interval '200 days' from seed_products s
 do $$
 declare d int; i int; n int; k int; oid uuid; iid uuid; t timestamptz; cust int; sub numeric; disc numeric; fee numeric; st public.order_status; r double precision; r2 double precision; q int; v record;
   sh timestamptz; dl timestamptz; ca timestamptz; rf timestamptz; age interval; express boolean; cp uuid; cpc text; lines jsonb; ln jsonb; given numeric; share numeric; pool int := 0; m int;
-  gov text[] := array['Cairo','Cairo','Cairo','Cairo','Giza','Giza','Giza','Alexandria','Alexandria','Qalyubia','Dakahlia','Sharqia','Gharbia','Port Said','Suez','Assiut'];
+  gov text[] := array['Cairo','Cairo','Cairo','Cairo','Giza','Giza','Giza','Alexandria','Alexandria','Qalyubia','Dakahlia','Sharqia','Gharbia','Port Said','Suez','Asyut'];
 begin
   perform setseed(0.4123);
   for d in reverse 150..0 loop
@@ -99,6 +99,7 @@ begin
       elsif dl <= now() then st := 'delivered'; if r2 < .022 and dl + interval '6 days' <= now() then st := 'refunded'; rf := dl + interval '6 days'; end if;
       elsif sh <= now() then st := 'shipped'; dl := null;
       else dl := null; sh := null; st := case when age > interval '16 hours' then 'processing' when age > interval '6 hours' then 'confirmed' else 'pending' end; end if;
+      if sub = 0 then continue; end if;   -- nothing was on sale yet on the first days
       insert into public.orders(contact_name, phone, governorate, city, street, delivery_method, subtotal, discount, delivery_fee, total, coupon_id, coupon_code, status, locale, is_demo,
           placed_at, confirmed_at, shipped_at, delivered_at, cancelled_at, refunded_at)
         values ('عميل تجريبي ' || cust, '+2000' || lpad(cust::text, 8, '0'), gov[1 + (cust * 7) % array_length(gov, 1)], 'Demo', 'Demo address', case when express then 'express' else 'standard' end::public.delivery_method,

@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
     qualities: [75, 82],
+    // Only for a database on this computer. A hosted project has a public address.
+    dangerouslyAllowLocalIP: ["127.0.0.1", "localhost"].includes(supabase.hostname),
     remotePatterns: [
       { protocol: supabase.protocol.replace(":", "") as "http" | "https", hostname: supabase.hostname, port: supabase.port, pathname: "/storage/v1/object/public/**" },
     ],

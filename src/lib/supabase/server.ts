@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { createServerClient } from "@supabase/ssr";
 import { supabaseKey, supabaseUrl } from "../env";
 import type { Database } from "../database.types";
+import { systemDb } from "./admin";
 
 /** Acts as the signed-in person. Row level security applies to everything it does. */
 export async function userDb() {
@@ -29,7 +30,9 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
   const db = await userDb();
   const { data } = await db.auth.getUser();
   if (!data.user) return null;
-  const { data: roles } = await db.from("user_roles").select("role").eq("user_id", data.user.id);
-  const has = (r: string) => roles?.some((x) => x.role === r);
+  // The auth server has confirmed this id. A failed read must stop here: guessing "customer" would lift the demo account's limits.
+  const roles = await systemDb().from("user_roles").select("role").eq("user_id", data.user.id);
+  if (roles.error) throw new Error(`roles: ${roles.error.message}`);
+  const has = (r: string) => roles.data.some((x) => x.role === r);
   return { id: data.user.id, email: data.user.email ?? null, role: has("admin") ? "admin" : has("demo_admin") ? "demo_admin" : "customer" };
 });
