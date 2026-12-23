@@ -179,7 +179,7 @@ export default async function HomePage({ params }: Props) {
       <section className="px-3 pb-3 md:px-5 md:pb-5">
         <GrowIn className="relative isolate overflow-hidden rounded-2xl bg-wall">
           <CtaPicture />
-          <div className="mx-auto flex aspect-[10/23] max-w-5xl flex-col items-center px-5 pt-10 text-center md:aspect-[16/11] md:pt-[clamp(2.5rem,4.2vw,5rem)]">
+          <div className="mx-auto flex aspect-[10/25] max-w-5xl flex-col items-center px-5 pt-10 text-center md:aspect-[16/11] md:pt-[clamp(2.5rem,4.2vw,5rem)]">
             <h2 className="text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-[1.1] rtl:leading-[1.25]">{t.ctaTitle}</h2>
             <p className="mt-3 max-w-2xl text-balance text-lg leading-relaxed">{t.ctaText}</p>
             <AskButton size="lg" className="mt-5">{t.help}</AskButton>
