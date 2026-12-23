@@ -75,7 +75,6 @@
 }
 
 @layer utilities {
-  .wrap { width: 100%; max-width: 86rem; margin-inline: auto; padding-inline: clamp(1rem, 4vw, 3rem); }
   .no-bar { scrollbar-width: none; }
   .no-bar::-webkit-scrollbar { display: none; }
 }
@@ -92,4 +91,11 @@
     .assistant-panel[open] { transform: translateX(2rem); opacity: 0; }
     [dir="rtl"] .assistant-panel[open] { transform: translateX(-2rem); opacity: 0; }
   }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 86rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 3rem);
 }

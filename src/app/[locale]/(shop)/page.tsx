@@ -13,7 +13,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { Price } from "@/components/shop/price";
 import { Answers, type Answer } from "@/components/home/answers";
 import { AskButton } from "@/components/home/ask-button";
-import { CategoryAccordion } from "@/components/home/category-accordion";
+import { CategoryGrid } from "@/components/home/category-grid";
 import { CardStack, GrowIn, HeroMotion, ScrubText } from "@/components/home/motion";
 import { Picker } from "@/components/home/picker";
 import { Rail } from "@/components/home/rail";
@@ -29,11 +29,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 function buildAnswers(products: ProductCardData[], l: Locale): Answer[] {
   const ask: { use: Use; budget: number; ar: string; en: string }[] = [
-    { use: "travel", budget: 45000, ar: "عايز لابتوب للسفر في حدود 45 ألف، أجيب إيه؟", en: "Which laptop should I take travelling, up to 45,000?" },
     { use: "gaming", budget: 60000, ar: "إيه أنسب لابتوب للألعاب لحد 60 ألف؟", en: "What is the best laptop for games under 60,000?" },
     { use: "design", budget: 40000, ar: "ينفع أشتغل تصميم بلابتوب تحت 40 ألف؟", en: "Can I do design work on a laptop under 40,000?" },
   ];
-  return ask.flatMap(({ use, budget, ar, en }) => {
+  const laptops = ask.flatMap(({ use, budget, ar, en }) => {
     const r = recommend(products, use, budget);
     if (!r) return [];
     const name = pick(r.best, "name", l);
@@ -42,6 +41,16 @@ function buildAnswers(products: ProductCardData[], l: Locale): Answer[] {
     const main = r.overBudget ? `${reason(r, use, budget, l)} ${l === "ar" ? `وهو ${name}.` : `That is the ${name}.`}` : `${name}. ${reason(r, use, budget, l)}`;
     return [{ question: l === "ar" ? ar : en, answer: main + (r.alt && r.alt.price < r.best.price ? tail : ""), images: [r.best.image, r.alt?.image ?? r.best.image_2].filter((x): x is string => !!x) }];
   });
+  const [h1, one] = ["hams-h1", "hams-one"].map((s) => products.find((p) => p.slug === s));
+  if (!h1 || !one) return laptops;
+  const audio: Answer = {
+    question: l === "ar" ? "أشتري همس H1 ولا همس وان؟" : "Hams H1 or Hams One?",
+    answer: l === "ar"
+      ? `لو بتسافر أو بتشتغل وسط دوشة، همس H1 فيها عزل ضوضاء نشط وبطاريتها ${h1.attributes.battery_h} ساعة. لو استخدامك في البيت، همس وان بطاريتها ${one.attributes.battery_h} ساعة وسعرها أقل بـ ${money(h1.price - one.price, l)}.`
+      : `If you travel or work around noise, the H1 has active noise cancelling and a ${h1.attributes.battery_h}-hour battery. For use at home, the One lasts ${one.attributes.battery_h} hours and costs ${money(h1.price - one.price, l)} less.`,
+    images: [h1.image, one.image].filter((x): x is string => !!x),
+  };
+  return [audio, ...laptops];
 }
 
 function HeroPicture({ locale }: { locale: Locale }) {
@@ -56,6 +65,18 @@ function HeroPicture({ locale }: { locale: Locale }) {
   );
 }
 
+function CtaPicture() {
+  const base = { alt: "", fill: true, sizes: "100vw" } as const;
+  const tall = getImageProps({ ...base, src: "/img/home/cta-tall.webp" }).props;
+  const wide = getImageProps({ ...base, src: "/img/home/cta-wide.webp" }).props;
+  return (
+    <picture>
+      <source media="(max-width: 767px)" srcSet={tall.srcSet} sizes="100vw" />
+      <img {...wide} alt="" loading="lazy" className="absolute inset-0 -z-10 size-full object-cover object-bottom" />
+    </picture>
+  );
+}
+
 export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
@@ -63,8 +84,9 @@ export default async function HomePage({ params }: Props) {
   const [{ items: popular }, { items: newest }, categories, settings] = await Promise.all([listProducts({ limit: 24 }), listProducts({ sort: "newest", limit: 8 }), listCategories(), getSettings()]);
   const by = (slug: string) => popular.find((p) => p.slug === slug);
   const laptops = ["nawa-air-14", "rimal-15", "nawa-pro-14", "sahm-16"].map(by).filter((p) => p !== undefined);
-  const offer = popular.find((p) => p.compare_at_price && p.in_stock && p.is_featured) ?? popular.find((p) => p.compare_at_price && p.in_stock);
-  const cover: Record<string, string> = { laptops: "nawa-pro-14", phones: "nabda-2", tablets: "loh-11", audio: "hams-one", monitors: "ofoq-27", accessories: "naqra-keyboard" };
+  // The offer tile shows something other than the laptop next to it.
+  const deals = popular.filter((p) => p.compare_at_price && p.in_stock);
+  const offer = deals.find((p) => p.slug === "hams-one") ?? deals.find((p) => p.category !== "laptops") ?? deals[0];
   const facts: [string, string][] = [["cod", t.cod], ["returns", t.returns.replace("{n}", String(settings.policies.returns_days))], ["free", t.freeFrom.replace("{n}", money(settings.delivery.free_from, locale))]];
 
   return (
@@ -86,23 +108,23 @@ export default async function HomePage({ params }: Props) {
       </HeroMotion>
 
       <section className="wrap py-24 md:py-40">
-        <div className="grid grid-flow-dense auto-rows-[minmax(19rem,auto)] gap-4 md:grid-cols-2 lg:grid-cols-4 lg:grid-rows-2">
-          <div className="overflow-hidden rounded-2xl bg-oak md:col-span-2 lg:row-span-2"><Picker products={laptops.concat(popular.filter((p) => p.slug === "nawa-mini-13"))} locale={locale} /></div>
+        <div className="grid grid-flow-dense grid-cols-2 gap-3 md:gap-4 lg:grid-cols-4 lg:grid-rows-2">
+          <div className="overflow-hidden col-span-2 rounded-2xl bg-oak lg:row-span-2"><Picker products={laptops.concat(popular.filter((p) => p.slug === "nawa-mini-13"))} locale={locale} /></div>
           {offer && (
-            <Link href={`/${locale}/product/${offer.slug}`} className="group relative min-h-80 overflow-hidden rounded-2xl bg-wall md:col-span-2">
-              <Image src={offer.slug === "nawa-air-14" ? "/img/room/key.webp" : offer.image!} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-[50%_55%] transition-transform duration-700 ease-out group-hover:scale-105" />
-              <span className="absolute inset-x-3 bottom-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 rounded-xl bg-white/92 px-5 py-4 backdrop-blur-md">
+            <Link href={`/${locale}/product/${offer.slug}`} className="group relative flex min-h-80 flex-col overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_1px_var(--border)] col-span-2">
+              <span className="relative min-h-60 flex-1 overflow-hidden bg-wall"><Image src={offer.slug === "hams-one" ? "/img/home/offer.webp" : offer.image!} alt="" fill sizes="(max-width: 768px) 100vw, 50vw" className="object-cover object-[50%_60%] transition-transform duration-700 ease-out group-hover:scale-105" /></span>
+              <span className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 px-5 py-4">
                 <span><span className="block text-xl font-semibold">{pick(offer, "name", locale)}</span><span className="text-muted-foreground">{t.offer}</span></span>
                 <Price price={offer.price} was={offer.compare_at_price} locale={locale} className="text-xl" />
               </span>
             </Link>
           )}
-          {([["hams-h1", t.audioTitle], ["loh-11", t.tabletTitle]] as const).map(([slug, title]) => {
+          {([["hams-h1", t.audioTitle, "headphones"], ["loh-11", t.tabletTitle, "tablet-pen"]] as const).map(([slug, title, image]) => {
             const p = by(slug);
             return p ? (
-              <Link key={slug} href={`/${locale}/product/${slug}`} className="group relative min-h-80 overflow-hidden rounded-2xl bg-wall">
-                <Image src={p.image!} alt="" fill sizes="(max-width: 768px) 100vw, 25vw" className="object-cover object-[50%_70%] transition-transform duration-700 ease-out group-hover:scale-105" />
-                <span className="absolute inset-x-3 bottom-3 rounded-xl bg-white/92 px-5 py-4 backdrop-blur-md"><span className="block text-lg font-semibold leading-snug">{title}</span><span className="text-muted-foreground">{pick(p, "name", locale)}</span></span>
+              <Link key={slug} href={`/${locale}/product/${slug}`} className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_1px_var(--border)]">
+                <span className="relative aspect-[5/6] w-full overflow-hidden bg-wall lg:aspect-auto lg:min-h-64 lg:flex-1"><Image src={`/img/home/${image}.webp`} alt="" fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover object-[50%_65%] transition-transform duration-700 ease-out group-hover:scale-105" /></span>
+                <span className="px-4 py-4 sm:px-5"><span className="block text-lg font-semibold leading-snug">{title}</span><span className="text-muted-foreground">{pick(p, "name", locale)}</span></span>
               </Link>
             ) : null;
           })}
@@ -112,24 +134,31 @@ export default async function HomePage({ params }: Props) {
       <section className="wrap py-20 md:py-36"><ScrubText text={t.statement} className="mx-auto max-w-5xl text-3xl font-medium leading-snug md:text-5xl md:leading-[1.35]" /></section>
 
       <section className="py-20 md:py-32">
-        <h2 className="wrap max-w-6xl text-4xl font-semibold leading-tight md:text-6xl">{t.laptopsTitle}</h2>
-        <CardStack className="wrap mt-14 flex flex-col gap-6 md:gap-[18vh]">
+        <div className="wrap flex flex-wrap items-end justify-between gap-5">
+          <h2 className="text-4xl font-semibold leading-tight md:text-6xl">{t.laptopsTitle}</h2>
+          <Link href={`/${locale}/shop/laptops`} className={buttonVariants({ variant: "secondary" })}>{t.allLaptops}</Link>
+        </div>
+        <CardStack className="no-bar mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 max-md:scroll-px-4 md:wrap md:mt-14 md:flex-col md:gap-[18vh] md:overflow-visible">
           {laptops.map((p, i) => (
-            <div key={p.id} data-stack className="md:sticky" style={{ top: `calc(6.5rem + ${i * 0.9}rem)` }}>
-              <article className="group relative grid origin-top overflow-hidden rounded-2xl bg-muted md:h-[min(34rem,72vh)] md:grid-cols-[1.25fr_1fr]">
-                <div className="relative aspect-[4/3] overflow-hidden bg-wall md:aspect-auto"><Image src={p.image!} alt="" fill sizes="(max-width: 768px) 100vw, 55vw" className="object-cover object-[50%_62%] transition-transform duration-700 ease-out group-hover:scale-105" /></div>
-                <div className="flex flex-col justify-between gap-8 p-7 md:p-11">
+            <div key={p.id} data-stack className="w-[84vw] max-w-sm shrink-0 snap-start md:sticky md:w-auto md:max-w-none" style={{ top: `calc(6.5rem + ${i * 0.9}rem)` }}>
+              <article className="group relative grid h-full origin-top grid-rows-[auto_1fr] overflow-hidden rounded-2xl bg-muted md:h-[min(36rem,76vh)] md:grid-cols-[1.35fr_1fr] md:grid-rows-1">
+                <div className="relative aspect-[4/3] overflow-hidden bg-wall md:aspect-auto"><Image src={`/img/home/${p.slug}.webp`} alt="" fill sizes="(max-width: 768px) 84vw, 57vw" className="object-cover object-[50%_55%] transition-transform duration-700 ease-out group-hover:scale-105" /></div>
+                <div className="flex flex-col justify-between gap-6 p-6 md:gap-8 md:p-10">
                   <div>
-                    <h3 className="text-3xl font-semibold md:text-5xl"><Link href={`/${locale}/product/${p.slug}`} className="after:absolute after:inset-0">{pick(p, "name", locale)}</Link></h3>
-                    <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">{pick(p, "tagline", locale)}</p>
+                    <h3 className="text-2xl font-semibold md:text-4xl lg:text-5xl"><Link href={`/${locale}/product/${p.slug}`} className="after:absolute after:inset-0">{pick(p, "name", locale)}</Link></h3>
+                    <p className="mt-3 text-lg font-medium leading-snug md:mt-4 md:text-xl">{pick(p, "tagline", locale)}</p>
+                    <p className="mt-2 leading-relaxed text-muted-foreground md:text-lg md:leading-relaxed">{t.why[p.slug]}</p>
                   </div>
                   <div>
-                    <dl className="grid grid-cols-3 gap-4 lg:flex lg:gap-10">
+                    <dl className="grid grid-cols-3 gap-3 border-t border-foreground/12 pt-5">
                       {([[t.weight, "kg", t.kg], [t.battery, "battery_h", t.hours], [t.memory, "ram", t.gb]] as const).map(([label, key, unit]) => (
-                        <div key={key}><dt className="text-muted-foreground">{label}</dt><dd className="text-lg font-semibold leading-snug md:text-xl tabular-nums"><bdi>{String(p.attributes[key])} {unit}</bdi></dd></div>
+                        <div key={key}><dt className="text-sm text-muted-foreground">{label}</dt><dd className="mt-0.5 whitespace-nowrap leading-tight tabular-nums"><bdi><span className="text-2xl font-semibold lg:text-3xl">{String(p.attributes[key])}</span> <span className="text-sm md:text-base">{unit}</span></bdi></dd></div>
                       ))}
                     </dl>
-                    <Price price={p.price} was={p.compare_at_price} locale={locale} className="mt-7 text-2xl" />
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
+                      <Price price={p.price} was={p.compare_at_price} locale={locale} className="text-xl md:text-2xl" />
+                      <span aria-hidden className={cn(buttonVariants(), "group-hover:bg-sea")}>{t.view.replace("{n}", pick(p, "name", locale))}</span>
+                    </div>
                   </div>
                 </div>
               </article>
@@ -142,22 +171,21 @@ export default async function HomePage({ params }: Props) {
 
       <section className="wrap py-20 md:py-32">
         <h2 className="mb-12 text-4xl font-semibold leading-tight md:text-6xl">{t.categoriesTitle}</h2>
-        <CategoryAccordion locale={locale} items={categories.map((c) => ({ ...c, image: `/img/p/${cover[c.slug] ?? "nawa-air-14"}-1.webp` }))} />
+        <CategoryGrid locale={locale} items={categories} />
       </section>
 
       <section className="wrap py-24 md:py-40"><Answers locale={locale} items={buildAnswers(popular, locale)} /></section>
 
       <section className="px-3 pb-3 md:px-5 md:pb-5">
-        <GrowIn className="relative isolate overflow-hidden rounded-2xl bg-primary text-white">
-          <Image src="/img/room/side.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-[60%_60%] opacity-45" />
-          <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/70 to-primary/35" />
-          <div className="mx-auto flex max-w-6xl flex-col items-center px-6 py-28 text-center md:py-44">
-            <h2 className="text-[clamp(2.75rem,7vw,6.5rem)] font-semibold leading-[1.1] rtl:leading-[1.3]">{t.ctaTitle}</h2>
-            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/90 md:text-xl md:leading-relaxed">{t.ctaText}</p>
-            <AskButton size="lg" className={cn("mt-10 bg-white text-foreground hover:bg-sea-soft")}>{t.help}</AskButton>
-            <ul className="mt-16 flex flex-wrap justify-center gap-x-10 gap-y-3 text-white/90">{facts.map(([k, v]) => <li key={k}><Link href={`/${locale}/policies`} className="underline decoration-white/40 underline-offset-8 transition-colors hover:decoration-white">{v}</Link></li>)}</ul>
+        <GrowIn className="relative isolate overflow-hidden rounded-2xl bg-wall">
+          <CtaPicture />
+          <div className="mx-auto flex min-h-[44rem] max-w-5xl flex-col items-center px-5 pt-16 text-center md:aspect-[16/11] md:min-h-0 md:pt-[clamp(2.5rem,4.2vw,5rem)]">
+            <h2 className="text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-[1.1] rtl:leading-[1.25]">{t.ctaTitle}</h2>
+            <p className="mt-3 max-w-2xl text-balance text-lg leading-relaxed">{t.ctaText}</p>
+            <AskButton size="lg" className="mt-5">{t.help}</AskButton>
           </div>
         </GrowIn>
+        <ul className="wrap flex flex-wrap justify-center gap-x-10 gap-y-3 py-9">{facts.map(([k, v]) => <li key={k}><Link href={`/${locale}/policies`} className="underline decoration-foreground/25 underline-offset-8 transition-colors hover:decoration-foreground">{v}</Link></li>)}</ul>
       </section>
     </>
   );

@@ -33,8 +33,8 @@ export function Answers({ items, locale }: { items: Answer[]; locale: Locale }) 
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">{a.answer}</p>
         </div>
         <div className="mt-8 flex flex-wrap items-center gap-4">
-          <Arrows locale={locale} onMove={(s) => setI((i + s + items.length) % items.length)} />
-          <AskButton variant="quiet" question={a.question}>{t.askMore}</AskButton>
+          <AskButton size="lg" question={a.question}>{t.askMore}</AskButton>
+          <span className="flex items-center gap-3 sm:ms-auto"><bdi className="text-muted-foreground tabular-nums">{i + 1} / {items.length}</bdi><Arrows locale={locale} onMove={(s) => setI((i + s + items.length) % items.length)} /></span>
         </div>
       </div>
     </div>
