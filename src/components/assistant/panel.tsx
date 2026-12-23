@@ -92,11 +92,11 @@ export function AssistantPanel({ locale, isOpen, onClose, question, suggestions,
 
   const transport = useMemo(() => new DefaultChatTransport<AssistantMessage>({
     api: "/api/assistant",
-    prepareSendMessagesRequest: ({ messages }) => {
+    prepareSendMessagesRequest: ({ messages, body }) => {
       const last = messages.at(-1);
       const text = last?.parts.map((p) => (p.type === "text" ? p.text : "")).join("") ?? "";
       // The server keeps the history itself, so only the new message travels.
-      return { body: { message: text, locale, conversation: conversation.current } };
+      return { body: { ...body, message: text, locale } };
     },
   }), [locale]);
   const { messages, setMessages, sendMessage, status, stop, error, regenerate, clearError } = useChat<AssistantMessage>({
@@ -109,7 +109,7 @@ export function AssistantPanel({ locale, isOpen, onClose, question, suggestions,
     const clean = text.trim();
     if (!clean || busy) return;
     setDraft("");
-    void sendMessage({ text: clean.slice(0, 600) });
+    void sendMessage({ text: clean.slice(0, 600) }, { body: { conversation: conversation.current } });
   };
 
   const onOpen = useEffectEvent(async () => {
@@ -170,7 +170,7 @@ export function AssistantPanel({ locale, isOpen, onClose, question, suggestions,
         {error && (
           <div role="alert" className="mt-5 flex flex-wrap items-center gap-3 rounded-lg bg-white p-4">
             <p className="flex-1 text-destructive">{error.message.includes("too_many") ? t.tooMany : t.failed}</p>
-            <Button size="sm" variant="secondary" onClick={() => { clearError(); void regenerate(); }}>{t.retry}</Button>
+            <Button size="sm" variant="secondary" onClick={() => { clearError(); void regenerate({ body: { conversation: conversation.current } }); }}>{t.retry}</Button>
           </div>
         )}
         <div ref={end} />
