@@ -1,5 +1,6 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { admin, cart, customer, demoAdmin, guest, must, order, product, system, type Db } from "./helpers";
+import { ensureStaff } from "../../scripts/staff";
+import { admin, cart, customer, demoAdmin, guest, must, order, product, signIn, system, type Db } from "./helpers";
 
 type Person = { db: Db; id: string };
 let ann: Person, bob: Person, boss: Person, demo: Person, orderId: string, slug: string, variant: string, productId: string;
@@ -77,6 +78,32 @@ describe("hidden products", () => {
 });
 
 describe("demo admin", () => {
+  it("cannot change the shared account, even past the site", async () => {
+    // A throwaway account with the same role, so the real demo login is never at risk.
+    const email = `t-${crypto.randomUUID()}@test.local`, password = "correct-horse-9";
+    const made = await system.auth.admin.createUser({ email, password, email_confirm: true });
+    const id = made.data.user!.id;
+    try {
+      const me = await signIn(email, password);
+      await must(me.db.from("wishlists").insert({ user_id: id }).select());
+      await must(system.from("user_roles").insert({ user_id: id, role: "demo_admin" }).select());
+
+      expect((await me.db.auth.updateUser({ password: "another-horse-9" })).error).toBeTruthy();
+      expect((await me.db.auth.updateUser({ email: `x-${email}` })).error).toBeTruthy();
+      expect(await must(me.db.from("profiles").update({ full_name: "Changed" }).eq("id", id).select())).toEqual([]);
+      const address = { user_id: id, full_name: "Ann", phone: "+201000000000", governorate: "Cairo", city: "Maadi", street: "9 Street" };
+      expect((await me.db.from("addresses").insert(address)).error?.code).toBe("42501");
+      const list = (await must(me.db.from("wishlists").select("id").single())) as { id: string };
+      expect((await me.db.from("wishlist_items").insert({ wishlist_id: list.id, product_id: productId })).error?.code).toBe("42501");
+      await signIn(email, password);
+
+      await ensureStaff(system, email, "third-horse-99", "demo_admin");
+      await signIn(email, "third-horse-99");
+    } finally {
+      await system.auth.admin.deleteUser(id);
+    }
+  });
+
   it("reads demo orders and never a visitor's order", async () => {
     expect(await count(demo.db.from("orders").select("id").limit(3))).toBe(3);
     expect(await count(demo.db.from("orders").select("id").eq("is_demo", false))).toBe(0);

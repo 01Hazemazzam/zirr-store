@@ -3,13 +3,16 @@
 Handoff file. Each batch updates its own part.
 
 - [x] Pictures: room and 19 products
-- [ ] Database: schema, access rules, functions, seed, tests
-- [ ] Homepage
+- [x] Database: schema, access rules, functions, seed, tests (`tests/db`)
+- [x] Homepage: two design rounds, version from round 2 kept
 - [x] Shop: catalog, product, cart, checkout, confirmation, policies, about, 404/error, sitemap, robots. Tests: `tests/e2e/shop.spec.ts`.
   - Account batch: reuse `toggleWishlist` / `isWishlisted` (`src/server/wishlist.ts`); call `ensureCart()` after sign-in and `forgetCart()` on sign-out; links already point to `/account/login?next=`, `/account/orders/[number]`.
   - Demo admin shops as a guest (cart and orders are not tied to the shared account).
-- [ ] Account: sign-in, profile, addresses, orders, wishlist
+- [x] Account: sign-up, sign-in, sign-out, password reset, profile, password, addresses, orders with cancel, wishlist. Tests: `tests/e2e/account.spec.ts`. Not tested: real email delivery (no local mail catcher).
+  - The shared demo login is locked in the database too (migration 06, tested in `tests/db/access.test.ts`).
+  - Also open: send one real reset email (`db:start` leaves out mailpit), so delivery and the `?code=` link are untested.
 - [x] Admin: sign-in and read-only demo, orders, products and pictures, inventory, coupons, settings, activity log (tests: tests/e2e/admin.spec.ts). Overview and analytics screens are the lead's.
-- [ ] Assistant
-- [ ] Analytics and insights
+- [x] Assistant (`tests/e2e/assistant.spec.ts`). Not tested: live Gemini answers, no key yet
+- [x] Analytics and insights: overview with the question box, and the full report
+- [ ] Real products and photos (waiting for the photo files)
 - [ ] Release check

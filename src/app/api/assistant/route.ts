@@ -11,7 +11,7 @@ import { getSettings, listProducts } from "@/lib/catalog/queries";
 import { cairoDay } from "@/lib/format";
 import type { Json } from "@/lib/database.types";
 import { systemDb } from "@/lib/supabase/admin";
-import { getViewer, type Viewer } from "@/lib/supabase/server";
+import { getShopper, type Viewer } from "@/lib/supabase/server";
 
 export const maxDuration = 60;
 
@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   if (!parsed.success) return Response.json({ error: "bad_request" }, { status: 400 });
   const { message, locale } = parsed.data;
 
-  const [viewer, visitor, settings, head] = await Promise.all([getViewer(), visitorToken(), getSettings(), headers()]);
+  const [viewer, visitor, settings, head] = await Promise.all([getShopper(), visitorToken(), getSettings(), headers()]);
   if (!settings.assistant.enabled) return Response.json({ error: "disabled" }, { status: 404 });
 
   const ip = createHash("sha256").update(head.get("x-forwarded-for")?.split(",")[0].trim() || "local").digest("hex").slice(0, 24);
@@ -126,7 +126,7 @@ export async function POST(request: Request) {
 /** The latest conversation, with product cards rebuilt from today's prices. */
 export async function GET() {
   const headersOut = { "Cache-Control": "private, no-store" };
-  const viewer = await getViewer();
+  const viewer = await getShopper();
   const visitor = (await cookies()).get(VISITOR)?.value;
   if (!viewer && !z.uuid().safeParse(visitor).success) return Response.json({ id: null, messages: [] }, { headers: headersOut });
   const db = systemDb();

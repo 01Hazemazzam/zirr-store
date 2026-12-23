@@ -1,5 +1,6 @@
 "use server";
 
+import { refresh } from "next/cache";
 import { getViewer, userDb } from "@/lib/supabase/server";
 import { id } from "@/lib/validation";
 
@@ -30,12 +31,36 @@ export async function toggleWishlist(productId: string): Promise<WishlistResult>
     const db = await userDb();
     const removed = await db.from("wishlist_items").delete().eq("wishlist_id", list!).eq("product_id", productId).select("product_id");
     if (removed.error) throw new Error(`wishlist remove: ${removed.error.message}`);
-    if (removed.data.length) return { ok: true, saved: false };
+    if (removed.data.length) {
+      refresh();
+      return { ok: true, saved: false };
+    }
     const added = await db.from("wishlist_items").insert({ wishlist_id: list!, product_id: productId });
     if (added.error && added.error.code !== "23505") throw new Error(`wishlist add: ${added.error.message}`);
+    refresh();
     return { ok: true, saved: true };
   } catch (e) {
     console.error(JSON.stringify({ at: "wishlist.toggle", message: e instanceof Error ? e.message : String(e) }));
+    return { ok: false, error: "failed" };
+  }
+}
+
+/** Takes the product out. Unlike the toggle, pressing twice cannot put it back. */
+export async function removeFromWishlist(productId: string): Promise<WishlistResult> {
+  if (!id.safeParse(productId).success) return { ok: false, error: "failed" };
+  try {
+    const viewer = await getViewer();
+    if (!viewer) return { ok: false, error: "sign_in" };
+    if (viewer.role === "demo_admin") return { ok: false, error: "read_only" };
+    const list = await wishlistId(viewer.id, false);
+    if (list) {
+      const { error } = await (await userDb()).from("wishlist_items").delete().eq("wishlist_id", list).eq("product_id", productId);
+      if (error) throw new Error(`wishlist remove: ${error.message}`);
+    }
+    refresh();
+    return { ok: true, saved: false };
+  } catch (e) {
+    console.error(JSON.stringify({ at: "wishlist.remove", message: e instanceof Error ? e.message : String(e) }));
     return { ok: false, error: "failed" };
   }
 }

@@ -36,3 +36,9 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
   const has = (r: string) => roles.data.some((x) => x.role === r);
   return { id: data.user.id, email: data.user.email ?? null, role: has("admin") ? "admin" : has("demo_admin") ? "demo_admin" : "customer" };
 });
+
+/** The viewer as a shopper. Every visitor of the admin demo shares one account, so in the shop it counts as a guest. */
+export async function getShopper(): Promise<Viewer | null> {
+  const viewer = await getViewer();
+  return viewer?.role === "demo_admin" ? null : viewer;
+}
