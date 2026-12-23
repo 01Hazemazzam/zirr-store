@@ -8,7 +8,7 @@ oak=pbr('oak','oak_veneer_03',.10,math.radians(90),.85,(.5,1.0,.93),.8);plate('d
 wall=pbr('wall','white_stucco',.09,0,1,(.5,.55,1.12),.4,'Generated');next(n for n in wall.node_tree.nodes if n.type=='MAPPING').inputs['Scale'].default_value=(5,2.6,1)
 o=plate('wall',44,24,.1,.01,wall,None,0,1,(0,7.2,6));o.rotation_euler=(math.pi/2,0,0);plate('floor',60,60,.1,.01,mat('floor','#b9a48c',rough=.6),None,0,1,(0,0,-7.4))
 if not port:
-    asset('potted_plant_04',(-2.9*G,2.7,0),.6,6.6)
+    asset('potted_plant_04',(-3.4*G,-.5,0),.6,5.0)
     sh=pbr('oak2','oak_veneer_03',.12,0,.95,(.5,1.12,.93),.9);shelf(2.9*G,2.95,6.6,sh)
     x=lambda v:v*G
     zt=2.95+.087

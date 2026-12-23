@@ -59,7 +59,7 @@ export const home = dictionary({
     railTitle: "Worth a closer look",
     newest: "New in",
     popular: "Most ordered",
-    categoriesTitle: "Start with the kind",
+    categoriesTitle: "Start with a category",
     answersTitle: "Questions the assistant answers from the catalog",
     ctaTitle: "Stuck between two?",
     ctaText: "Tell the assistant what you have in mind, in your own words. It compares them and points out the difference that matters to you.",

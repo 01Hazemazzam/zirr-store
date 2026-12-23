@@ -72,15 +72,15 @@ export default async function HomePage({ params }: Props) {
       <HeroMotion className="relative isolate h-[calc(100svh-2.25rem)] max-h-[64rem] min-h-[40rem] overflow-hidden bg-wall">
         <div data-hero-drift className="absolute inset-0 -z-10"><HeroPicture locale={locale} /></div>
         <div data-hero-copy className="wrap flex h-full flex-col pb-6 pt-28 sm:block sm:pt-[clamp(7.5rem,16vh,12rem)]">
-          <h1 className="max-w-5xl text-[clamp(2.75rem,6vw,6rem)] font-semibold leading-[1.12]">
+          <h1 className="max-w-5xl text-[clamp(2.75rem,6vw,6rem)] font-semibold leading-[1.1] rtl:leading-[1.3]">
             <span className="block max-w-[11ch] rtl:max-w-[9ch]">
               {t.h1.split(" ").map((w, i) => <span key={i}><span data-hero-word className="inline-block">{w}</span> </span>)}
             </span>
           </h1>
-          <p data-hero-rest className="mt-5 max-w-[34ch] text-lg leading-relaxed md:text-xl md:leading-relaxed">{t.lead}</p>
-          <div data-hero-rest className="mt-auto grid gap-3 sm:mt-8 sm:flex sm:flex-wrap">
-            <AskButton size="lg">{t.help}</AskButton>
-            <Link href={`/${locale}/shop/laptops`} className={buttonVariants({ variant: "secondary", size: "lg" })}>{t.laptops}</Link>
+          <p data-hero-rest className="mt-4 max-w-[34ch] text-[1.05rem] leading-relaxed sm:mt-5 sm:text-lg md:text-xl md:leading-relaxed">{t.lead}</p>
+          <div data-hero-rest className="mt-auto grid grid-cols-2 gap-2 sm:mt-8 sm:flex sm:flex-wrap sm:gap-3">
+            <AskButton size="lg" className="max-sm:px-3">{t.help}</AskButton>
+            <Link href={`/${locale}/shop/laptops`} className={cn(buttonVariants({ variant: "secondary", size: "lg" }), "max-sm:px-3")}>{t.laptops}</Link>
           </div>
         </div>
       </HeroMotion>
@@ -152,7 +152,7 @@ export default async function HomePage({ params }: Props) {
           <Image src="/img/room/side.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-[60%_60%] opacity-45" />
           <div className="absolute inset-0 -z-10 bg-gradient-to-t from-primary via-primary/70 to-primary/35" />
           <div className="mx-auto flex max-w-6xl flex-col items-center px-6 py-28 text-center md:py-44">
-            <h2 className="text-[clamp(2.75rem,7vw,6.5rem)] font-semibold leading-[1.1]">{t.ctaTitle}</h2>
+            <h2 className="text-[clamp(2.75rem,7vw,6.5rem)] font-semibold leading-[1.1] rtl:leading-[1.3]">{t.ctaTitle}</h2>
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-white/90 md:text-xl md:leading-relaxed">{t.ctaText}</p>
             <AskButton size="lg" className={cn("mt-10 bg-white text-foreground hover:bg-sea-soft")}>{t.help}</AskButton>
             <ul className="mt-16 flex flex-wrap justify-center gap-x-10 gap-y-3 text-white/90">{facts.map(([k, v]) => <li key={k}><Link href={`/${locale}/policies`} className="underline decoration-white/40 underline-offset-8 transition-colors hover:decoration-white">{v}</Link></li>)}</ul>

@@ -43,15 +43,15 @@ export function Picker({ products, locale }: { products: ProductCardData[]; loca
         <input id={`${id}b`} type="range" min={20000} max={75000} step={1000} value={budget} onChange={(e) => setBudget(Number(e.target.value))} aria-valuetext={money(budget, locale)} className="mt-3 h-8 w-full cursor-pointer accent-sea" />
       </div>
       {r && (
-        <div className="mt-auto grid items-center gap-5 rounded-xl bg-white p-4 sm:grid-cols-[11rem_1fr]" aria-live="polite">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-wall sm:aspect-square">
+        <div className="flex flex-1 flex-col overflow-hidden rounded-xl bg-white" aria-live="polite">
+          <div className="relative min-h-56 flex-1 overflow-hidden bg-wall">
             <AnimatePresence initial={false}>
               <motion.div key={r.best.slug} className="absolute inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
-                {r.best.image && <Image src={r.best.image} alt="" fill sizes="(max-width: 640px) 90vw, 176px" className="object-cover" />}
+                {r.best.image && <Image src={r.best.image} alt="" fill sizes="(max-width: 1024px) 90vw, 600px" className="object-cover object-[50%_62%]" />}
               </motion.div>
             </AnimatePresence>
           </div>
-          <div className="min-w-0 pe-2">
+          <div className="p-5 md:p-6">
             <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-xl font-semibold"><span>{name}</span><bdi className="text-base font-medium tabular-nums">{money(r.best.price, locale)}</bdi></p>
             <p className="mt-1.5 leading-relaxed text-muted-foreground">{reason(r, use, budget, locale)}</p>
             <div className="mt-4 flex flex-wrap gap-2">
