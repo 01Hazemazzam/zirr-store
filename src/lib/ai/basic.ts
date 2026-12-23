@@ -96,14 +96,20 @@ export async function basicAnswer({ message, earlier, locale: l, toolbox, suppor
     const [a, b] = named;
     await toolbox.compare_products({ slugs: named.slice(0, 4).map((p) => p.slug) });
     const gap = Math.abs(a.price - b.price), cheap = a.price <= b.price ? a : b, other = cheap === a ? b : a;
-    const n = (p: ProductCardData, k: string) => p.attributes[k] as number | undefined;
-    const extra: string[] = [];
-    if (n(cheap, "kg") && n(other, "kg") && n(cheap, "kg") !== n(other, "kg")) { const light = n(cheap, "kg")! < n(other, "kg")! ? cheap : other; extra.push(ar ? `${light.name_ar} أخف` : `the ${light.name_en} is lighter`); }
-    if (n(cheap, "ram") && n(other, "ram") && n(cheap, "ram") !== n(other, "ram")) { const more = n(cheap, "ram")! > n(other, "ram")! ? cheap : other; extra.push(ar ? `${more.name_ar} ذاكرته أكبر` : `the ${more.name_en} has more memory`); }
-    if (n(cheap, "battery_h") && n(other, "battery_h") && n(cheap, "battery_h") !== n(other, "battery_h")) { const long = n(cheap, "battery_h")! > n(other, "battery_h")! ? cheap : other; extra.push(ar ? `${long.name_ar} بطاريته أطول` : `the ${long.name_en} lasts longer`); }
+    const wins = new Map<ProductCardData, string[]>();
+    const check = (key: string, low: boolean, arText: string, enText: string) => {
+      const x = cheap.attributes[key], y = other.attributes[key];
+      if (typeof x !== "number" || typeof y !== "number" || x === y) return;
+      const winner = x < y === low ? cheap : other;
+      wins.set(winner, [...(wins.get(winner) ?? []), ar ? arText : enText]);
+    };
+    check("kg", true, "أخف", "is lighter");
+    check("ram", false, "ذاكرته أكبر", "has more memory");
+    check("battery_h", false, "بطاريته أطول", "lasts longer");
+    check("gpu", false, "رسوماته أقوى", "has stronger graphics");
+    const extra = [...wins].map(([p, w]) => (ar ? `${p.name_ar} ${w.join(" و")}.` : `The ${p.name_en} ${w.join(" and ")}.`));
     const first = gap ? (ar ? `${cheap.name_ar} أوفر بـ ${money(gap, l)}.` : `The ${cheap.name_en} costs ${money(gap, l)} less.`) : ar ? "السعر واحد." : "They cost the same.";
-    const second = extra.length ? ` ${ar ? extra.join("، و") : extra.join(", and ").replace(/^t/, "T")}.` : "";
-    return first + second + (ar ? " باقي الفروق في الجدول." : " The table shows the rest.");
+    return [first, ...extra].join(" ") + (ar ? " باقي الفروق في الجدول." : " The table shows the rest.");
   }
 
   if (named.length === 1) {

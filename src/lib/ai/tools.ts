@@ -52,7 +52,8 @@ export function createToolbox({ viewer, locale, emit }: { viewer: Viewer | null;
       const { items, total } = await listProducts({ query: i.query, category: i.category ?? (i.use ? "laptops" : undefined), min: i.min_price, max: i.max_price, inStock: i.in_stock_only, sort: i.sort, limit: 24 });
       const use = i.use as Use | undefined;
       const found = use && !i.sort ? [...items].sort((a, b) => Number(b.in_stock) - Number(a.in_stock) || fit(b, use) - fit(a, use)) : items;
-      const shown = found.slice(0, 4);
+      const powerful = found.filter((p) => Number(p.attributes.gpu) > 0);
+      const shown = ((use === "gaming" || use === "design") && powerful.length ? powerful : found).slice(0, 4);
       if (shown.length) emit("products", { items: shown });
       return { total, products: shown.map((p) => brief(p, locale)), note: total ? undefined : "Nothing matched. Say so and suggest changing the budget or the kind of product." };
     },

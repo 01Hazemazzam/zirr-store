@@ -5,7 +5,7 @@ import { dir, isLocale, locales } from "@/lib/i18n";
 import { siteUrl } from "@/lib/env";
 import "../globals.css";
 
-const outfit = Outfit({ subsets: ["latin"], variable: "--font-latin", display: "swap" });
+const outfit = Outfit({ subsets: ["latin"], variable: "--font-latin", display: "swap", adjustFontFallback: false });
 const alexandria = Alexandria({ subsets: ["arabic"], variable: "--font-arabic", display: "swap" });
 
 export const metadata: Metadata = { metadataBase: new URL(siteUrl()), title: { default: "Zirr", template: "%s | Zirr" } };

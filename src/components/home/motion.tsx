@@ -51,7 +51,7 @@ export function CardStack({ children, className }: { children: React.ReactNode; 
     mm.add(`${calm} and (min-width: 768px)`, () => {
       const cards = gsap.utils.toArray<HTMLElement>("[data-stack]");
       cards.slice(0, -1).forEach((card, i) => {
-        gsap.to(card.firstElementChild, { scale: 0.93, filter: "brightness(0.82)", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 12%", scrub: true } });
+        gsap.fromTo(card.firstElementChild, { filter: "brightness(1)" }, { scale: 0.93, filter: "brightness(0.82)", ease: "none", scrollTrigger: { trigger: cards[i + 1], start: "top bottom", end: "top 12%", scrub: true } });
       });
     });
   }, { scope: root });

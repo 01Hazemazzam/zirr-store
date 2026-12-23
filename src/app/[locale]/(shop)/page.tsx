@@ -51,7 +51,6 @@ function HeroPicture({ locale }: { locale: Locale }) {
   return (
     <picture>
       <source media="(orientation: portrait), (max-width: 700px)" srcSet={tall.srcSet} sizes="100vw" />
-      {/* eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text -- art direction: two crops of one picture */}
       <img {...wide} alt="" loading="eager" fetchPriority="high" data-hero-image className="size-full object-cover object-bottom" />
     </picture>
   );
@@ -64,7 +63,7 @@ export default async function HomePage({ params }: Props) {
   const [{ items: popular }, { items: newest }, categories, settings] = await Promise.all([listProducts({ limit: 24 }), listProducts({ sort: "newest", limit: 8 }), listCategories(), getSettings()]);
   const by = (slug: string) => popular.find((p) => p.slug === slug);
   const laptops = ["nawa-air-14", "rimal-15", "nawa-pro-14", "sahm-16"].map(by).filter((p) => p !== undefined);
-  const offer = popular.filter((p) => p.compare_at_price && p.in_stock).sort((a, b) => b.compare_at_price! / b.price - a.compare_at_price! / a.price)[0];
+  const offer = popular.find((p) => p.compare_at_price && p.in_stock && p.is_featured) ?? popular.find((p) => p.compare_at_price && p.in_stock);
   const cover: Record<string, string> = { laptops: "nawa-pro-14", phones: "nabda-2", tablets: "loh-11", audio: "hams-one", monitors: "ofoq-27", accessories: "naqra-keyboard" };
   const facts: [string, string][] = [["cod", t.cod], ["returns", t.returns.replace("{n}", String(settings.policies.returns_days))], ["free", t.freeFrom.replace("{n}", money(settings.delivery.free_from, locale))]];
 
@@ -72,14 +71,14 @@ export default async function HomePage({ params }: Props) {
     <>
       <HeroMotion className="relative isolate h-[calc(100svh-2.25rem)] max-h-[64rem] min-h-[40rem] overflow-hidden bg-wall">
         <div data-hero-drift className="absolute inset-0 -z-10"><HeroPicture locale={locale} /></div>
-        <div data-hero-copy className="wrap pt-28 md:pt-[clamp(8rem,19vh,13rem)]">
+        <div data-hero-copy className="wrap flex h-full flex-col pb-6 pt-28 sm:block sm:pt-[clamp(7.5rem,16vh,12rem)]">
           <h1 className="max-w-5xl text-[clamp(2.75rem,6vw,6rem)] font-semibold leading-[1.12]">
             <span className="block max-w-[11ch] rtl:max-w-[9ch]">
               {t.h1.split(" ").map((w, i) => <span key={i}><span data-hero-word className="inline-block">{w}</span> </span>)}
             </span>
           </h1>
           <p data-hero-rest className="mt-5 max-w-[34ch] text-lg leading-relaxed md:text-xl md:leading-relaxed">{t.lead}</p>
-          <div data-hero-rest className="mt-8 flex flex-wrap gap-3">
+          <div data-hero-rest className="mt-auto grid gap-3 sm:mt-8 sm:flex sm:flex-wrap">
             <AskButton size="lg">{t.help}</AskButton>
             <Link href={`/${locale}/shop/laptops`} className={buttonVariants({ variant: "secondary", size: "lg" })}>{t.laptops}</Link>
           </div>
@@ -125,9 +124,9 @@ export default async function HomePage({ params }: Props) {
                     <p className="mt-4 max-w-md text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">{pick(p, "tagline", locale)}</p>
                   </div>
                   <div>
-                    <dl className="flex flex-wrap gap-x-10 gap-y-4">
+                    <dl className="grid grid-cols-3 gap-4 lg:flex lg:gap-10">
                       {([[t.weight, "kg", t.kg], [t.battery, "battery_h", t.hours], [t.memory, "ram", t.gb]] as const).map(([label, key, unit]) => (
-                        <div key={key}><dt className="text-muted-foreground">{label}</dt><dd className="text-xl font-semibold tabular-nums"><bdi>{String(p.attributes[key])} {unit}</bdi></dd></div>
+                        <div key={key}><dt className="text-muted-foreground">{label}</dt><dd className="text-lg font-semibold leading-snug md:text-xl tabular-nums"><bdi>{String(p.attributes[key])} {unit}</bdi></dd></div>
                       ))}
                     </dl>
                     <Price price={p.price} was={p.compare_at_price} locale={locale} className="mt-7 text-2xl" />
