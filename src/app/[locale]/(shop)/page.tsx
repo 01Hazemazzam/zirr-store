@@ -46,7 +46,7 @@ function buildAnswers(products: ProductCardData[], l: Locale): Answer[] {
   const audio: Answer = {
     question: l === "ar" ? "أشتري همس H1 ولا همس وان؟" : "Hams H1 or Hams One?",
     answer: l === "ar"
-      ? `لو بتسافر أو بتشتغل وسط دوشة، همس H1 فيها عزل ضوضاء نشط وبطاريتها ${h1.attributes.battery_h} ساعة. لو استخدامك في البيت، همس وان بطاريتها ${one.attributes.battery_h} ساعة وسعرها أقل بـ ${money(h1.price - one.price, l)}.`
+      ? `لو بتسافر أو بتشتغل وسط دوشة، همس H1 فيها عزل ضوضاء نشط وبطاريتها ${h1.attributes.battery_h} ساعة. لو استخدامك في البيت، همس وان بطاريتها ${one.attributes.battery_h} ساعة وسعرها أقل بـ\u00a0${money(h1.price - one.price, l)}.`
       : `If you travel or work around noise, the H1 has active noise cancelling and a ${h1.attributes.battery_h}-hour battery. For use at home, the One lasts ${one.attributes.battery_h} hours and costs ${money(h1.price - one.price, l)} less.`,
     images: [h1.image, one.image].filter((x): x is string => !!x),
   };
@@ -81,7 +81,7 @@ export default async function HomePage({ params }: Props) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
   const t = home[locale];
-  const [{ items: popular }, { items: newest }, categories, settings] = await Promise.all([listProducts({ limit: 24 }), listProducts({ sort: "newest", limit: 8 }), listCategories(), getSettings()]);
+  const [{ items: popular }, { items: newest }, categories, settings] = await Promise.all([listProducts({ limit: 24 }), listProducts({ sort: "newest", limit: 12 }), listCategories(), getSettings()]);
   const by = (slug: string) => popular.find((p) => p.slug === slug);
   const laptops = ["nawa-air-14", "rimal-15", "nawa-pro-14", "sahm-16"].map(by).filter((p) => p !== undefined);
   // The offer tile shows something other than the laptop next to it.
@@ -124,7 +124,7 @@ export default async function HomePage({ params }: Props) {
             return p ? (
               <Link key={slug} href={`/${locale}/product/${slug}`} className="group relative flex flex-col overflow-hidden rounded-2xl bg-white shadow-[inset_0_0_0_1px_var(--border)]">
                 <span className="relative aspect-[5/6] w-full overflow-hidden bg-wall lg:aspect-auto lg:min-h-64 lg:flex-1"><Image src={`/img/home/${image}.webp`} alt="" fill sizes="(max-width: 768px) 50vw, 25vw" className="object-cover object-[50%_65%] transition-transform duration-700 ease-out group-hover:scale-105" /></span>
-                <span className="px-4 py-4 sm:px-5"><span className="block text-lg font-semibold leading-snug">{title}</span><span className="text-muted-foreground">{pick(p, "name", locale)}</span></span>
+                <span className="flex flex-1 flex-col px-4 py-4 sm:px-5 lg:flex-none"><span className="block text-lg font-semibold leading-snug">{pick(p, "name", locale)}</span><span className="mb-1.5 leading-snug text-muted-foreground">{title}</span><Price price={p.price} was={p.compare_at_price} locale={locale} className="mt-auto" /></span>
               </Link>
             ) : null;
           })}
@@ -141,7 +141,7 @@ export default async function HomePage({ params }: Props) {
         <CardStack className="no-bar mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 max-md:scroll-px-4 md:wrap md:mt-14 md:flex-col md:gap-[18vh] md:overflow-visible">
           {laptops.map((p, i) => (
             <div key={p.id} data-stack className="w-[84vw] max-w-sm shrink-0 snap-start md:sticky md:w-auto md:max-w-none" style={{ top: `calc(6.5rem + ${i * 0.9}rem)` }}>
-              <article className="group relative grid h-full origin-top grid-rows-[auto_1fr] overflow-hidden rounded-2xl bg-muted md:h-[min(36rem,76vh)] md:grid-cols-[1.35fr_1fr] md:grid-rows-1">
+              <article className="group relative grid h-full origin-top grid-rows-[auto_1fr] overflow-hidden rounded-2xl bg-muted md:h-[min(35rem,78vh)] md:grid-cols-[1.35fr_1fr] md:grid-rows-1">
                 <div className="relative aspect-[4/3] overflow-hidden bg-wall md:aspect-auto"><Image src={`/img/home/${p.slug}.webp`} alt="" fill sizes="(max-width: 768px) 84vw, 57vw" className="object-cover object-[50%_55%] transition-transform duration-700 ease-out group-hover:scale-105" /></div>
                 <div className="flex flex-col justify-between gap-6 p-6 md:gap-8 md:p-10">
                   <div>
@@ -150,8 +150,8 @@ export default async function HomePage({ params }: Props) {
                     <p className="mt-2 leading-relaxed text-muted-foreground md:text-lg md:leading-relaxed">{t.why[p.slug]}</p>
                   </div>
                   <div>
-                    <dl className="grid grid-cols-3 gap-3 border-t border-foreground/12 pt-5">
-                      {([[t.weight, "kg", t.kg], [t.battery, "battery_h", t.hours], [t.memory, "ram", t.gb]] as const).map(([label, key, unit]) => (
+                    <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-t border-foreground/12 pt-5">
+                      {([[t.weight, "kg", t.kg], [t.battery, "battery_h", t.hours], [t.memory, "ram", t.gb], [t.screen, "inch", t.inch]] as const).map(([label, key, unit]) => (
                         <div key={key}><dt className="text-sm text-muted-foreground">{label}</dt><dd className="mt-0.5 whitespace-nowrap leading-tight tabular-nums"><bdi><span className="text-2xl font-semibold lg:text-3xl">{String(p.attributes[key])}</span> <span className="text-sm md:text-base">{unit}</span></bdi></dd></div>
                       ))}
                     </dl>
@@ -167,7 +167,7 @@ export default async function HomePage({ params }: Props) {
         </CardStack>
       </section>
 
-      <section className="py-24 md:py-40"><Rail newest={newest} popular={popular.slice(0, 8)} locale={locale} /></section>
+      <section className="py-24 md:py-40"><Rail newest={newest.filter((p) => p.image).slice(0, 8)} popular={popular.filter((p) => p.image).slice(0, 8)} locale={locale} /></section>
 
       <section className="wrap py-20 md:py-32">
         <h2 className="mb-12 text-4xl font-semibold leading-tight md:text-6xl">{t.categoriesTitle}</h2>
@@ -179,7 +179,7 @@ export default async function HomePage({ params }: Props) {
       <section className="px-3 pb-3 md:px-5 md:pb-5">
         <GrowIn className="relative isolate overflow-hidden rounded-2xl bg-wall">
           <CtaPicture />
-          <div className="mx-auto flex min-h-[44rem] max-w-5xl flex-col items-center px-5 pt-16 text-center md:aspect-[16/11] md:min-h-0 md:pt-[clamp(2.5rem,4.2vw,5rem)]">
+          <div className="mx-auto flex aspect-[10/23] max-w-5xl flex-col items-center px-5 pt-10 text-center md:aspect-[16/11] md:pt-[clamp(2.5rem,4.2vw,5rem)]">
             <h2 className="text-[clamp(2.5rem,5vw,5rem)] font-semibold leading-[1.1] rtl:leading-[1.25]">{t.ctaTitle}</h2>
             <p className="mt-3 max-w-2xl text-balance text-lg leading-relaxed">{t.ctaText}</p>
             <AskButton size="lg" className="mt-5">{t.help}</AskButton>

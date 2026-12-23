@@ -7,7 +7,7 @@ export function money(v: number | string, l: Locale, opts: { compact?: boolean }
   const n = Number(v);
   const digits = Number.isInteger(n) || opts.compact ? 0 : 2;
   const s = new Intl.NumberFormat("en-US", { minimumFractionDigits: digits, maximumFractionDigits: opts.compact ? 1 : digits, notation: opts.compact ? "compact" : "standard" }).format(n);
-  return l === "ar" ? `${s} ج.م` : `EGP ${s}`;
+  return l === "ar" ? `${s}\u00a0ج.م` : `EGP\u00a0${s}`;
 }
 export const num = (v: number | string, max = 1) => new Intl.NumberFormat("en-US", { maximumFractionDigits: max }).format(Number(v));
 export const day = (v: string | Date, l: Locale, o: Intl.DateTimeFormatOptions = { day: "numeric", month: "long", year: "numeric" }) =>

@@ -11,6 +11,7 @@ import { reason, recommend, uses, type Use } from "@/lib/catalog/recommend";
 import type { ProductCardData } from "@/lib/catalog/types";
 import { cn } from "@/lib/cn";
 import { buttonVariants } from "../ui/button";
+import { Price } from "../shop/price";
 import { AskButton } from "./ask-button";
 
 /** Choose a use and a budget, get one laptop and the reason. Runs on recorded specs, without AI. */
@@ -45,21 +46,21 @@ export function Picker({ products, locale }: { products: ProductCardData[]; loca
       </div>
       {r && (
         <div className="flex flex-1 flex-col overflow-hidden rounded-xl bg-white" aria-live="polite">
-          <div className="relative min-h-64 flex-1 overflow-hidden bg-wall md:min-h-96">
-            <AnimatePresence initial={false}>
-              <motion.div key={r.best.slug} className="absolute inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
-                {r.best.image && <Image src={r.best.image} alt="" fill sizes="(max-width: 1024px) 90vw, 600px" className="object-cover object-[50%_55%]" />}
-              </motion.div>
-            </AnimatePresence>
-          </div>
           <div className="p-5 md:p-6">
             <p className="mb-1 text-sm font-medium text-sea">{r.overBudget ? t.closest : t.ourPick}</p>
-            <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-xl font-semibold"><span>{name}</span><bdi className="text-base font-medium tabular-nums">{money(r.best.price, locale)}</bdi></p>
+            <p className="flex flex-wrap items-baseline justify-between gap-x-4 text-xl font-semibold"><span>{name}</span><Price price={r.best.price} was={r.best.compare_at_price} locale={locale} className="text-base" /></p>
             <p className="mt-1.5 leading-relaxed text-muted-foreground">{reason(r, use, budget, locale)}{!r.overBudget && ` ${r.best.price < budget ? t.underBudget.replace("{n}", money(budget - r.best.price, locale)) : t.onBudget}.`}</p>
             <div className="mt-4 flex flex-wrap gap-2">
               <Link href={`/${locale}/product/${r.best.slug}`} className={buttonVariants({ size: "sm" })}>{t.seeProduct}</Link>
               <AskButton size="sm" variant="secondary" question={locale === "ar" ? `كلمني أكتر عن ${name}، هل يناسب ${t[use]}؟` : `Tell me more about the ${name}. Is it right for ${t[use].toLowerCase()}?`}>{t.askMore}</AskButton>
             </div>
+          </div>
+          <div className="relative min-h-60 flex-1 overflow-hidden bg-wall md:min-h-80">
+            <AnimatePresence initial={false}>
+              <motion.div key={r.best.slug} className="absolute inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
+                {r.best.image && <Image src={r.best.image} alt="" fill sizes="(max-width: 1024px) 90vw, 600px" className="object-cover object-[50%_55%]" />}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       )}

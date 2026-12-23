@@ -28,13 +28,13 @@ export function Answers({ items, locale }: { items: Answer[]; locale: Locale }) 
       </div>
       <div>
         <h2 className="text-lg text-muted-foreground">{t.answersTitle}</h2>
-        <div className="mt-5 min-h-[17rem] sm:min-h-[15rem]" aria-live="polite">
+        <div className="mt-5 sm:min-h-[15rem]" aria-live="polite">
           <p className="text-3xl font-semibold leading-snug md:text-5xl md:leading-tight">{a.question}</p>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground md:text-xl md:leading-relaxed">{a.answer}</p>
         </div>
-        <div className="mt-8 flex flex-wrap items-center gap-4">
-          <AskButton size="lg" question={a.question}>{t.askMore}</AskButton>
-          <span className="flex items-center gap-3 sm:ms-auto"><bdi className="text-muted-foreground tabular-nums">{i + 1} / {items.length}</bdi><Arrows locale={locale} onMove={(s) => setI((i + s + items.length) % items.length)} /></span>
+        <div className="mt-7 flex flex-wrap items-center gap-4">
+          <AskButton size="lg" className="max-sm:w-full" question={a.question}>{t.askMore}</AskButton>
+          <span className="flex items-center gap-3 max-sm:w-full max-sm:justify-between sm:ms-auto"><bdi className="text-muted-foreground tabular-nums">{i + 1} / {items.length}</bdi><Arrows locale={locale} onMove={(s) => setI((i + s + items.length) % items.length)} /></span>
         </div>
       </div>
     </div>
