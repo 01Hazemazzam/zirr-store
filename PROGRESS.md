@@ -16,4 +16,5 @@ Handoff file. Each batch updates its own part.
 - [x] Analytics and insights: overview with the question box, and the full report
 - [x] Real products and photos: 17 products, specs from the makers' pages, photos from Wikimedia Commons with credits on the About page (`tools/photos`)
 - [x] Release check (2026-12-24, production build): 33 unit, 27 database and 109 browser tests pass (1 desktop skip: a phone-only test); contrast, keyboard focus and overflow checked on 8 public pages in both languages at 1280 and 360
-- [ ] Online: Supabase and Vercel accounts, Gemini key, email service, support contact
+- [x] Online: https://zirr-store.vercel.app (2026-12-24). Checked live: pictures, search, checkout with cash on delivery, basic assistant, demo admin, analytics, Arabic on a phone, and that strangers cannot read orders
+- [ ] Still open online: Gemini key, email service, support contact, and whether new accounts must confirm their email

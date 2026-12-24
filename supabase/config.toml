@@ -411,3 +411,24 @@ enabled = true
 # declarative_schema_path = "./schemas"
 # JSON string passed through to pg-delta SQL formatting.
 # format_options = "{\"keywordCase\":\"upper\",\"indent\":2,\"maxWidth\":80,\"commaStyle\":\"trailing\"}"
+
+# The online copy. `supabase config push` applies this file to it.
+[remotes.production]
+project_id = "vupfyzentbwnotilitci"
+
+[remotes.production.auth]
+site_url = "https://zirr-store.vercel.app"
+additional_redirect_urls = ["https://zirr-store.vercel.app/**"]
+
+# Hosted defaults that are stricter than the local ones.
+[remotes.production.auth.email]
+enable_confirmations = true
+max_frequency = "1m0s"
+otp_length = 8
+
+[remotes.production.auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[remotes.production.storage.vector]
+enabled = false

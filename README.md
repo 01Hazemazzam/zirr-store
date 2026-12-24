@@ -50,7 +50,7 @@ pnpm test:e2e    # real browser, desktop and phone (needs Chrome)
 
 Quick way: sign in to both tools (`supabase login`, `vercel login`), run `pnpm online` once, then `vercel deploy --prod`. The steps below do the same by hand.
 
-Nothing has been deployed yet. These steps follow the official tools but have not been run on a hosted project.
+The live copy is https://zirr-store.vercel.app (Supabase in Frankfurt). `.vercelignore` lists what may be uploaded, because Vercel's tool does not read `.gitignore`. Sign-in settings for the live copy are in `supabase/config.toml` under `[remotes.production]`; apply them with `supabase config push`.
 
 1. Create a Supabase project. Then:
    ```bash
