@@ -2,7 +2,7 @@
 
 Handoff file. Each batch updates its own part.
 
-- [x] Pictures: room and 19 products
+- [x] Pictures: the rendered room (homepage hero) and 21 real product photos
 - [x] Database: schema, access rules, functions, seed, tests (`tests/db`)
 - [x] Homepage: two design rounds, version from round 2 kept
 - [x] Shop: catalog, product, cart, checkout, confirmation, policies, about, 404/error, sitemap, robots. Tests: `tests/e2e/shop.spec.ts`.
@@ -14,5 +14,5 @@ Handoff file. Each batch updates its own part.
 - [x] Admin: sign-in and read-only demo, orders, products and pictures, inventory, coupons, settings, activity log (tests: tests/e2e/admin.spec.ts). Overview and analytics screens are the lead's.
 - [x] Assistant (`tests/e2e/assistant.spec.ts`). Not tested: live Gemini answers, no key yet
 - [x] Analytics and insights: overview with the question box, and the full report
-- [ ] Real products and photos (waiting for the photo files)
+- [x] Real products and photos: 17 products, specs from the makers' pages, photos from Wikimedia Commons with credits on the About page (`tools/photos`)
 - [ ] Release check

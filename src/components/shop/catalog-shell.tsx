@@ -109,7 +109,7 @@ export function CatalogShell({ locale, category, categories, params, summary, ch
           {active > 0 && <span className="flex size-6 items-center justify-center rounded-full bg-sea text-sm text-white">{active}</span>}
         </Button>
         <div className="flex flex-1 items-center gap-2 md:flex-none">
-          <label htmlFor="catalog-sort" className="sr-only md:not-sr-only md:text-muted-foreground">{t.sortLabel}</label>
+          <label htmlFor="catalog-sort" className="sr-only md:not-sr-only md:whitespace-nowrap md:text-muted-foreground">{t.sortLabel}</label>
           <select id="catalog-sort" value={params.sort} onChange={(e) => go({ sort: e.target.value as CatalogParams["sort"] })} className="h-[3.25rem] w-full cursor-pointer rounded-full border border-input bg-white px-4 text-base">
             {sortOptions.map((s) => <option key={s} value={s}>{t.sorts[s]}</option>)}
           </select>

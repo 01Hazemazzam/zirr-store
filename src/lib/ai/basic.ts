@@ -35,12 +35,19 @@ export function readBudget(text: string): number | undefined {
   return n ? Number(n[1]) : undefined;
 }
 
+/** Words that say too little to mean one product. */
+const generic = new Set(["apple", "ابل", "studio", "ستوديو", "max", "pro", "mini", "ultra", "air", "generation", "ماكس", "ميني", "الترا", "العاشر", "الثاني", "master", "magic", "2nd generation", "10th generation", "الجيل العاشر", "الجيل الثاني"].map(normalize));
+
 /** Finds product names, the longest first, so "Nabda 2 Pro" is not read as "Nabda 2". */
 export function findProducts(text: string, all: ProductCardData[]): ProductCardData[] {
   let s = ` ${normalize(text)} `;
-  const keys = all.flatMap((p) => [p.name_ar, p.name_en].flatMap((n) => {
-    const full = normalize(n), short = full.replace(/\s+[a-z]?\d+$/, "");
-    return short !== full && all.filter((q) => normalize(q.name_ar).startsWith(short) || normalize(q.name_en).startsWith(short)).length === 1 ? [[full, p], [short, p]] as const : [[full, p]] as const;
+  const names = all.map((p) => [normalize(p.name_ar), normalize(p.name_en)]);
+  // People leave out the last words ("MacBook Air") or the brand ("S24 Ultra"). A short name counts only when one product has it.
+  const keys = all.flatMap((p, i) => names[i].flatMap((full) => {
+    const w = full.split(" ");
+    const short = w.flatMap((_, k) => [w.slice(0, k + 1).join(" "), w.slice(k).join(" ")])
+      .filter((x) => x.length > 2 && !/^[\d\s]+$/.test(x) && !generic.has(x) && !readCategory(x) && names.filter((q) => q.some((y) => ` ${y} `.includes(` ${x} `))).length === 1);
+    return [full, ...short].map((x) => [x, p] as const);
   })).sort((a, b) => b[0].length - a[0].length);
   const found: { at: number; p: ProductCardData }[] = [];
   for (const [key, p] of keys) {
