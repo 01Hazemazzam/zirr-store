@@ -12,7 +12,7 @@ import { parse } from "./env-file";
 import { ensureStaff } from "./staff";
 
 const NAME = "zirr-store", REGION = "eu-central-1", FILE = ".env.hosted";
-const secret = () => randomBytes(24).toString("base64url");
+const secret = () => `z${randomBytes(24).toString("base64url")}`;   // never starts with a dash, which a command line would read as an option
 const read = (f: string) => (existsSync(f) ? parse(readFileSync(f, "utf8")) : {});
 const env: Record<string, string> = {
   AI_PROVIDER: "google", AI_MODEL: "gemini-flash-latest", AI_DAILY_LIMIT: "300",
