@@ -83,7 +83,7 @@ describe("basic mode", () => {
   });
 
   it("understands short names, and ignores words that fit several products", () => {
-    const real = [["air", "MacBook Air 13 M2", "ماك بوك إير 13 M2"], ["pro", "MacBook Pro 14 M3", "ماك بوك برو 14 M3"], ["s24", "Galaxy S24 Ultra", "جالاكسي S24 ألترا"], ["ip", "iPhone 15", "آيفون 15"], ["ipm", "iPhone 15 Pro Max", "آيفون 15 برو ماكس"], ["max", "AirPods Max", "إيربودز ماكس"], ["xm3", "Sony WH-1000XM3", "سوني WH-1000XM3"], ["display", "Apple Studio Display 27", "آبل ستوديو ديسبلاي 27"]]
+    const real = [["air", "MacBook Air 13 M2", "ماك بوك إير 13 M2"], ["pro", "MacBook Pro 14 M3", "ماك بوك برو 14 M3"], ["s24", "Galaxy S24 Ultra", "جالاكسي S24 ألترا"], ["ip", "iPhone 15", "آيفون 15"], ["ipm", "iPhone 15 Pro Max", "آيفون 15 برو ماكس"], ["max", "AirPods Max", "إيربودز ماكس"], ["xm3", "Sony WH-1000XM3", "سوني WH-1000XM3"], ["display", "Apple Studio Display 27", "آبل ستوديو ديسبلاي 27"], ["rog", "ROG Strix G15", "روج ستريكس G15"], ["app2", "AirPods Pro 2", "إيربودز برو 2"]]
       .map(([slug, name_en, name_ar]) => ({ ...products[0], id: slug, slug, name_en, name_ar }));
     const find = (t: string) => findProducts(t, real).map((p) => p.slug);
     expect(find("macbook air or macbook pro?")).toEqual(["air", "pro"]);
@@ -91,6 +91,10 @@ describe("basic mode", () => {
     expect(find("iphone 15 vs iphone 15 pro max")).toEqual(["ip", "ipm"]);
     expect(find("سماعة سوني ولا ايربودز ماكس")).toEqual(["xm3", "max"]);
     expect(find("an apple laptop, max 40000")).toEqual([]);
+    expect(find("laptop for programming")).toEqual([]);
+    expect(find("تسجيل الخروج")).toEqual([]);
+    expect(find("macbook pro 2023")).toEqual(["pro"]);
+    expect(find("الروج كويس؟")).toEqual(["rog"]);
   });
   const answer = (message: string, tb = toolbox(), earlier: string[] = []) => basicAnswer({ message, earlier, locale: "en", toolbox: tb, supportEmail: "" });
   it("asks a visitor to sign in before order help", async () => expect(await answer("where is my order")).toContain("sign in"));
