@@ -15,4 +15,5 @@ Handoff file. Each batch updates its own part.
 - [x] Assistant (`tests/e2e/assistant.spec.ts`). Not tested: live Gemini answers, no key yet
 - [x] Analytics and insights: overview with the question box, and the full report
 - [x] Real products and photos: 17 products, specs from the makers' pages, photos from Wikimedia Commons with credits on the About page (`tools/photos`)
-- [ ] Release check
+- [x] Release check (2026-12-24, production build): 33 unit, 27 database and 109 browser tests pass (1 desktop skip: a phone-only test); contrast, keyboard focus and overflow checked on 8 public pages in both languages at 1280 and 360
+- [ ] Online: Supabase and Vercel accounts, Gemini key, email service, support contact
