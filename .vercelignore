@@ -1,0 +1,11 @@
+# Vercel's tool does not read .gitignore, so this lists what may be uploaded and refuses everything else.
+/*
+!src
+!public
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!next.config.ts
+!tsconfig.json
+!vercel.json
+.env*
