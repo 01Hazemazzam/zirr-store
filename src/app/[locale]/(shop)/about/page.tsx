@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { isLocale } from "@/lib/i18n";
 import { shop } from "@/lib/i18n/shop";
+import { photoCredits } from "@/lib/photo-credits";
 import { buttonVariants } from "@/components/ui/button";
 
 type Props = { params: Promise<{ locale: string }> };
@@ -37,6 +38,18 @@ export default async function AboutPage({ params }: Props) {
             <p className="mt-3">{text}</p>
           </section>
         ))}
+        <section id="photos" className="scroll-mt-28">
+          <h2 className="text-2xl font-semibold md:text-3xl">{t.credits}</h2>
+          <p className="mt-3">{t.creditsText}</p>
+          <ul className="mt-5 divide-y divide-foreground/10 border-y border-foreground/10 text-base">
+            {photoCredits.map((c) => (
+              <li key={c.page} className="flex flex-col gap-x-6 gap-y-0.5 py-3 sm:flex-row sm:items-baseline sm:justify-between">
+                <a href={c.page} target="_blank" rel="noreferrer" title={c.title} className="font-medium underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground">{c.product[locale]}</a>
+                <span className="text-muted-foreground">{t.by} <bdi>{c.author}</bdi>, <a href={c.licenseUrl} target="_blank" rel="license noreferrer" className="whitespace-nowrap underline decoration-foreground/25 underline-offset-4 transition-colors hover:decoration-foreground"><bdi>{c.license}</bdi></a></span>
+              </li>
+            ))}
+          </ul>
+        </section>
         <section>
           <h2 className="text-2xl font-semibold md:text-3xl">{t.tech}</h2>
           <ul className="mt-4 flex flex-wrap gap-2 text-base">

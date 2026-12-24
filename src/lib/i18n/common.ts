@@ -3,7 +3,7 @@ import { dictionary } from ".";
 export const common = dictionary({
   ar: {
     store: "زِرّ",
-    demoNotice: "متجر تجريبي: المنتجات والأسعار خيالية، ولن يُشحن أي طلب.",
+    demoNotice: "متجر تجريبي: الأسعار تجريبية، ولن يُشحن أي طلب.",
     skip: "انتقل إلى المحتوى",
     menu: "القائمة",
     close: "إغلاق",
@@ -25,7 +25,7 @@ export const common = dictionary({
     policies: "التوصيل والاسترجاع",
     adminDemo: "لوحة التحكم التجريبية",
     about: "عن المشروع",
-    footerNote: "مشروع عرض أعمال. المنتجات والعلامات خيالية، والدفع عند الاستلام فقط.",
+    footerNote: "مشروع عرض أعمال، ومفيش علاقة بينه وبين العلامات المعروضة. الأسعار تجريبية.",
     shopHeading: "المتجر",
     helpHeading: "المساعدة",
     projectHeading: "المشروع",
@@ -33,7 +33,7 @@ export const common = dictionary({
   },
   en: {
     store: "Zirr",
-    demoNotice: "Demo store: products and prices are fictional, and no order is shipped.",
+    demoNotice: "Demo store: prices are sample prices, and no order is shipped.",
     skip: "Skip to content",
     menu: "Menu",
     close: "Close",
@@ -55,7 +55,7 @@ export const common = dictionary({
     policies: "Delivery and returns",
     adminDemo: "Admin demo",
     about: "About this project",
-    footerNote: "A portfolio project. Products and brands are fictional, and payment is cash on delivery only.",
+    footerNote: "A portfolio project, not affiliated with the brands shown. Prices are sample prices.",
     shopHeading: "Shop",
     helpHeading: "Help",
     projectHeading: "Project",

@@ -41,8 +41,8 @@ export function Picker({ products, locale }: { products: ProductCardData[]; loca
           <label htmlFor={`${id}b`}>{t.budget}</label>
           <output htmlFor={`${id}b`} className="text-xl font-semibold tabular-nums"><bdi>{money(budget, locale)}</bdi></output>
         </div>
-        <input id={`${id}b`} type="range" min={20000} max={75000} step={1000} value={budget} onChange={(e) => setBudget(Number(e.target.value))} aria-valuetext={money(budget, locale)} className="mt-3 h-8 w-full cursor-pointer accent-sea" />
-        <p aria-hidden className="flex justify-between text-sm text-muted-foreground tabular-nums"><bdi>{money(20000, locale)}</bdi><bdi>{money(75000, locale)}</bdi></p>
+        <input id={`${id}b`} type="range" min={30000} max={80000} step={1000} value={budget} onChange={(e) => setBudget(Number(e.target.value))} aria-valuetext={money(budget, locale)} className="mt-3 h-8 w-full cursor-pointer accent-sea" />
+        <p aria-hidden className="flex justify-between text-sm text-muted-foreground tabular-nums"><bdi>{money(30000, locale)}</bdi><bdi>{money(80000, locale)}</bdi></p>
       </div>
       {r && (
         <div className="flex flex-1 flex-col overflow-hidden rounded-xl bg-white" aria-live="polite">

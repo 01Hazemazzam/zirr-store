@@ -24,7 +24,7 @@ A bilingual (Arabic first, English second) electronics store that shows three th
 Reviews moderation, customer segments screen, newsletter, card payments, category editing screen, shipping-zone editor, human chat hand-off beyond a contact link.
 
 ## Honesty rules
-- Products, brands and prices are fictional. A "demo store" notice is visible on every storefront page.
+- Products are real, with specs from the makers' pages. The store, prices, stock and orders are invented, and the store says it is not affiliated with the brands. A "demo store" notice is visible on every storefront page.
 - Seeded orders and customers carry `is_demo = true` and the dashboard says so.
 - No invented testimonials, reviews, client logos or usage numbers. The storefront shows no reviews until real ones exist.
 - No payment is ever shown as paid unless an admin records the cash as collected.

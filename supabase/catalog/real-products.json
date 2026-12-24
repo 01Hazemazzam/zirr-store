@@ -1,874 +1,548 @@
 {
- "note": "Draft, not live. Specs come from the makers' pages in `source`, read 2026-12-23. Prices, costs and stock are invented demo numbers. `photo` is an Unsplash id.",
+ "note": "Real products. Specs come from the makers' pages listed in source. Prices, stock and costs are demo figures, not market prices.",
  "products": [
   {
    "slug": "macbook-air-13-m2",
-   "cat": "laptops",
-   "ar": "ماك بوك إير 13 بمعالج M2",
-   "en": "MacBook Air 13 M2",
-   "tar": "خفيف، وبطاريته تكفي اليوم كله",
-   "ten": "Light, with battery for the whole day",
-   "dar": "لابتوب 13.6 بوصة وزنه 1.24 كجم. مناسب للدراسة والشغل والسفر، ومش مخصص للألعاب الثقيلة.",
-   "den": "A 13.6-inch laptop that weighs 1.24 kg. Good for study, work and travel, and not meant for heavy games.",
-   "feat": true,
-   "age": 60,
-   "at": {
-    "ram": 8,
-    "ssd": 256,
-    "gpu": 0,
-    "kg": 1.24,
-    "battery_h": 15,
-    "inch": 13.6,
-    "uses": [
-     "study",
-     "work",
-     "travel"
-    ],
-    "keywords": "لابتوب كمبيوتر محمول laptop notebook ultrabook apple macbook ابل آبل ماك جامعة شغل"
-   },
-   "sp": [
+   "name": "MacBook Air 13 M2",
+   "specs": [
     [
-     "الشاشة",
      "Screen",
-     "13.6 بوصة، 2560×1664",
      "13.6-inch, 2560×1664"
     ],
     [
-     "المعالج",
      "Processor",
-     "Apple M2",
      "Apple M2"
     ],
     [
-     "الذاكرة",
      "Memory",
-     "8 جيجابايت",
      "8 GB"
     ],
     [
-     "الوزن",
      "Weight",
-     "1.24 كجم",
      "1.24 kg"
     ],
     [
-     "البطارية",
      "Battery",
-     "حتى 15 ساعة تصفح",
      "Up to 15 hours of web browsing"
     ],
     [
-     "المنافذ",
      "Ports",
-     "2 Thunderbolt، MagSafe، سماعة",
      "2 Thunderbolt, MagSafe, headphone jack"
     ]
    ],
-   "va": [
-    [
-     "MBA13M2-256",
-     "256 جيجابايت",
-     "256 GB",
-     38900,
-     41900,
-     24,
-     31100
-    ],
-    [
-     "MBA13M2-512",
-     "512 جيجابايت",
-     "512 GB",
-     45500,
-     null,
-     11,
-     36400
-    ]
-   ],
-   "w": 10,
-   "photo": "6M9bAK5l4_o",
    "source": [
     "https://support.apple.com/en-us/111867"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:M2_Macbook_Air_Midnight_model_-_1.jpg",
+    "https://commons.wikimedia.org/wiki/File:M2_Macbook_Air_Starlight_model.jpg",
+    "https://commons.wikimedia.org/wiki/File:MacBook_Air_(A2681)_front.jpg"
    ]
   },
   {
-   "slug": "surface-laptop-7-13",
-   "cat": "laptops",
-   "ar": "سيرفس لابتوب 13.8",
-   "en": "Surface Laptop 13.8",
-   "tar": "شاشة لمس وحركة ناعمة",
-   "ten": "A touchscreen with smooth motion",
-   "dar": "الجيل السابع من سيرفس لابتوب، بشاشة لمس 13.8 بوصة وذاكرة 16 جيجابايت. معالجه Snapdragon، فاتأكد إن برامجك بتشتغل عليه.",
-   "den": "The 7th Edition Surface Laptop, with a 13.8-inch touchscreen and 16 GB of memory. It has a Snapdragon processor, so check that your programs support it.",
-   "feat": true,
-   "age": 35,
-   "at": {
-    "ram": 16,
-    "ssd": 512,
-    "gpu": 0,
-    "kg": 1.34,
-    "battery_h": 13,
-    "inch": 13.8,
-    "uses": [
-     "study",
-     "work",
-     "travel"
-    ],
-    "keywords": "لابتوب كمبيوتر محمول laptop notebook microsoft surface مايكروسوفت سيرفس ويندوز windows"
-   },
-   "sp": [
+   "slug": "macbook-pro-14-m3",
+   "name": "MacBook Pro 14 M3",
+   "specs": [
     [
-     "الشاشة",
      "Screen",
-     "13.8 بوصة لمس، 2304×1536، حتى 120 هرتز",
-     "13.8-inch touch, 2304×1536, up to 120 Hz"
+     "14.2-inch, 3024×1964, up to 120 Hz"
     ],
     [
-     "المعالج",
      "Processor",
-     "Snapdragon X",
-     "Snapdragon X"
+     "Apple M3"
     ],
     [
-     "الذاكرة",
      "Memory",
-     "16 جيجابايت",
+     "8 GB"
+    ],
+    [
+     "Weight",
+     "1.55 kg"
+    ],
+    [
+     "Battery",
+     "Up to 15 hours of web browsing"
+    ],
+    [
+     "Ports",
+     "2 Thunderbolt, HDMI, SD reader, MagSafe"
+    ]
+   ],
+   "source": [
+    "https://support.apple.com/en-us/117735"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:M3_Macbook_Pro_14_inch_Space_Grey_model.jpg"
+   ]
+  },
+  {
+   "slug": "macbook-pro-16-m1-pro",
+   "name": "MacBook Pro 16 M1 Pro",
+   "specs": [
+    [
+     "Screen",
+     "16.2-inch, 3456×2234, up to 120 Hz"
+    ],
+    [
+     "Processor",
+     "Apple M1 Pro"
+    ],
+    [
+     "Memory",
      "16 GB"
     ],
     [
-     "الوزن",
      "Weight",
-     "1.34 كجم",
-     "1.34 kg"
+     "2.1 kg"
     ],
     [
-     "البطارية",
      "Battery",
-     "حتى 13 ساعة تصفح",
-     "Up to 13 hours of web browsing"
+     "Up to 14 hours of web browsing"
     ],
     [
-     "المنافذ",
      "Ports",
-     "2 USB-C، USB-A، سماعة، Surface Connect",
-     "2 USB-C, USB-A, headphone jack, Surface Connect"
+     "3 Thunderbolt 4, HDMI, SD reader, MagSafe"
     ]
    ],
-   "va": [
+   "source": [
+    "https://support.apple.com/en-us/111901"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:MacBook_Pro_16_(M1_Pro,_2021)_-_Wikipedia.jpg"
+   ]
+  },
+  {
+   "slug": "rog-strix-g15",
+   "name": "ROG Strix G15",
+   "specs": [
     [
-     "SL7-512",
-     "512 جيجابايت",
-     "512 GB",
-     54900,
-     59900,
-     8,
-     45400
+     "Screen",
+     "15.6-inch, 2560×1440, 165 Hz"
     ],
     [
-     "SL7-1T",
-     "1 تيرابايت",
-     "1 TB",
-     62900,
-     null,
-     4,
-     51200
+     "Processor",
+     "AMD Ryzen 9 5900HX"
+    ],
+    [
+     "Memory",
+     "16 GB"
+    ],
+    [
+     "Graphics",
+     "Radeon RX 6800M, 12 GB"
+    ],
+    [
+     "Weight",
+     "2.5 kg"
+    ],
+    [
+     "Battery",
+     "90 Wh"
     ]
    ],
-   "w": 6,
-   "photo": "Guoh4Xpv2m4",
    "source": [
-    "https://learn.microsoft.com/en-us/surface/tech-specs/surface-laptop-snapdragon-tech-specs"
+    "https://rog.asus.com/laptops/rog-strix/2021-rog-strix-g15-advantage-edition-series/spec/"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:ASUS_ROG_Strix_G15_(G513QY-HQ012T)-front_oblique_PNr%C2%B00884.jpg",
+    "https://commons.wikimedia.org/wiki/File:ASUS_ROG_Strix_G15_(G513QY-HQ012T)-top_cover_PNr%C2%B00885.jpg"
    ]
   },
   {
    "slug": "iphone-15",
-   "cat": "phones",
-   "ar": "آيفون 15",
-   "en": "iPhone 15",
-   "tar": "مقاس مريح وكاميرا 48 ميجابكسل",
-   "ten": "A comfortable size and a 48 MP camera",
-   "dar": "موبايل بشاشة 6.1 بوصة ومنفذ USB-C. مقاوم للماء، ووزنه 171 جرام.",
-   "den": "A phone with a 6.1-inch screen and a USB-C port. It is water resistant and weighs 171 g.",
-   "feat": true,
-   "age": 50,
-   "at": {
-    "ssd": 128,
-    "battery_h": 20,
-    "inch": 6.1,
-    "cameras": 2,
-    "uses": [
-     "photo",
-     "daily"
-    ],
-    "keywords": "موبايل هاتف تليفون جوال phone mobile smartphone apple iphone ابل آبل ايفون آيفون"
-   },
-   "sp": [
+   "name": "iPhone 15",
+   "specs": [
     [
-     "الشاشة",
      "Screen",
-     "6.1 بوصة، 2556×1179",
      "6.1-inch, 2556×1179"
     ],
     [
-     "المعالج",
      "Processor",
-     "A16 Bionic",
      "A16 Bionic"
     ],
     [
-     "الكاميرات",
      "Cameras",
-     "48 + 12 ميجابكسل",
      "48 + 12 MP"
     ],
     [
-     "البطارية",
      "Battery",
-     "حتى 20 ساعة فيديو",
      "Up to 20 hours of video"
     ],
     [
-     "المقاومة",
      "Resistance",
-     "الماء والغبار (IP68)",
      "Water and dust (IP68)"
     ],
     [
-     "الشحن",
      "Charging",
-     "USB-C و MagSafe",
      "USB-C and MagSafe"
     ]
    ],
-   "va": [
-    [
-     "IP15-128",
-     "128 جيجابايت",
-     "128 GB",
-     33900,
-     null,
-     31,
-     27800
-    ],
-    [
-     "IP15-256",
-     "256 جيجابايت",
-     "256 GB",
-     38900,
-     null,
-     17,
-     31900
-    ]
-   ],
-   "w": 12,
-   "photo": "Slc8y6wmtQI",
    "source": [
     "https://support.apple.com/en-us/111831"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:IPhone_15_2024.jpg"
    ]
   },
   {
    "slug": "iphone-15-pro-max",
-   "cat": "phones",
-   "ar": "آيفون 15 برو ماكس",
-   "en": "iPhone 15 Pro Max",
-   "tar": "شاشة كبيرة وتقريب بصري 5×",
-   "ten": "A large screen and 5x optical zoom",
-   "dar": "موبايل بشاشة 6.7 بوصة وإطار تيتانيوم وثلاث كاميرات. بطاريته أطول من آيفون 15، ووزنه 221 جرام.",
-   "den": "A phone with a 6.7-inch screen, a titanium frame and three cameras. The battery lasts longer than the iPhone 15's, and it weighs 221 g.",
-   "feat": false,
-   "age": 50,
-   "at": {
-    "ssd": 256,
-    "battery_h": 29,
-    "inch": 6.7,
-    "cameras": 3,
-    "uses": [
-     "photo",
-     "daily",
-     "work"
-    ],
-    "keywords": "موبايل هاتف تليفون جوال phone mobile smartphone apple iphone ابل آبل ايفون آيفون كاميرا"
-   },
-   "sp": [
+   "name": "iPhone 15 Pro Max",
+   "specs": [
     [
-     "الشاشة",
      "Screen",
-     "6.7 بوصة، حتى 120 هرتز",
      "6.7-inch, up to 120 Hz"
     ],
     [
-     "المعالج",
      "Processor",
-     "A17 Pro",
      "A17 Pro"
     ],
     [
-     "الكاميرات",
      "Cameras",
-     "48 + 12 + 12 ميجابكسل",
      "48 + 12 + 12 MP"
     ],
     [
-     "البطارية",
      "Battery",
-     "حتى 29 ساعة فيديو",
      "Up to 29 hours of video"
     ],
     [
-     "المقاومة",
      "Resistance",
-     "الماء والغبار (IP68)",
      "Water and dust (IP68)"
     ],
     [
-     "الشحن",
      "Charging",
-     "USB-C",
      "USB-C"
     ]
    ],
-   "va": [
-    [
-     "IP15PM-256",
-     "256 جيجابايت",
-     "256 GB",
-     58900,
-     null,
-     12,
-     48900
-    ],
-    [
-     "IP15PM-512",
-     "512 جيجابايت",
-     "512 GB",
-     66900,
-     null,
-     0,
-     55500
-    ]
-   ],
-   "w": 5,
-   "photo": "zxi4HT2Rww8",
    "source": [
     "https://support.apple.com/en-us/111828"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:IPhone_15_Pro_Max_and_the_box,_2023,_02.jpg"
    ]
   },
   {
    "slug": "galaxy-s24-ultra",
-   "cat": "phones",
-   "ar": "جالاكسي S24 ألترا",
-   "en": "Galaxy S24 Ultra",
-   "tar": "قلم وكاميرا 200 ميجابكسل",
-   "ten": "A pen and a 200 MP camera",
-   "dar": "موبايل بشاشة 6.8 بوصة وأربع كاميرات خلفية، ويدعم قلم S Pen. حجمه كبير، ووزنه 232 جرام.",
-   "den": "A phone with a 6.8-inch screen, four rear cameras and S Pen support. It is a large phone and weighs 232 g.",
-   "feat": true,
-   "age": 95,
-   "at": {
-    "ram": 12,
-    "ssd": 256,
-    "inch": 6.8,
-    "cameras": 4,
-    "pen": true,
-    "uses": [
-     "photo",
-     "daily",
-     "work"
-    ],
-    "keywords": "موبايل هاتف تليفون جوال phone mobile smartphone samsung galaxy سامسونج جالكسي جالاكسي اندرويد android قلم"
-   },
-   "sp": [
+   "name": "Galaxy S24 Ultra",
+   "specs": [
     [
-     "الشاشة",
      "Screen",
-     "6.8 بوصة، 3120×1440، حتى 120 هرتز",
      "6.8-inch, 3120×1440, up to 120 Hz"
     ],
     [
-     "المعالج",
      "Processor",
-     "Snapdragon 8 Gen 3",
      "Snapdragon 8 Gen 3"
     ],
     [
-     "الكاميرات",
      "Cameras",
-     "200 + 50 + 12 + 10 ميجابكسل",
      "200 + 50 + 12 + 10 MP"
     ],
     [
-     "الذاكرة",
      "Memory",
-     "12 جيجابايت",
      "12 GB"
     ],
     [
-     "البطارية",
      "Battery",
-     "5000 مللي أمبير",
      "5,000 mAh"
     ],
     [
-     "الشحن",
      "Charging",
-     "45 واط",
      "45 W"
     ]
    ],
-   "va": [
-    [
-     "S24U-256",
-     "256 جيجابايت",
-     "256 GB",
-     49900,
-     54900,
-     14,
-     41200
-    ],
-    [
-     "S24U-512",
-     "512 جيجابايت",
-     "512 GB",
-     55900,
-     null,
-     9,
-     46300
-    ]
-   ],
-   "w": 13,
-   "photo": "aVsbUg8UPvg",
    "source": [
     "https://news.samsung.com/global/enter-the-new-era-of-mobile-ai-with-samsung-galaxy-s24-series",
     "https://www.samsung.com/uk/support/mobile-devices/comparison-between-the-galaxy-s24-ultra-s24-plus-and-s24/"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S24_Ultra_and_Pen_with_grey_Background.jpg"
    ]
   },
   {
    "slug": "ipad-mini-6",
-   "cat": "tablets",
-   "ar": "آيباد ميني 6",
-   "en": "iPad mini 6",
-   "tar": "تابلت صغير تمسكه بإيد واحدة",
-   "ten": "A small tablet you can hold in one hand",
-   "dar": "الجيل السادس من آيباد ميني، بشاشة 8.3 بوصة ووزن 293 جرام. مناسب للقراءة والملاحظات والسفر.",
-   "den": "The 6th generation iPad mini, with an 8.3-inch screen and a weight of 293 g. Good for reading, notes and travel.",
-   "feat": true,
-   "age": 70,
-   "at": {
-    "ssd": 64,
-    "battery_h": 10,
-    "inch": 8.3,
-    "kg": 0.293,
-    "uses": [
-     "study",
-     "reading",
-     "travel"
-    ],
-    "keywords": "تابلت جهاز لوحي ايباد آيباد tablet ipad apple ابل آبل ميني"
-   },
-   "sp": [
+   "name": "iPad mini 6",
+   "specs": [
     [
-     "الشاشة",
      "Screen",
-     "8.3 بوصة، 2266×1488",
      "8.3-inch, 2266×1488"
     ],
     [
-     "المعالج",
      "Processor",
-     "A15 Bionic",
      "A15 Bionic"
     ],
     [
-     "الوزن",
      "Weight",
-     "293 جرام",
      "293 g"
     ],
     [
-     "البطارية",
      "Battery",
-     "حتى 10 ساعات تصفح أو فيديو",
      "Up to 10 hours of web or video"
     ],
     [
-     "المنافذ",
      "Ports",
-     "USB-C",
      "USB-C"
     ]
    ],
-   "va": [
-    [
-     "IPM6-64",
-     "64 جيجابايت",
-     "64 GB",
-     19900,
-     null,
-     19,
-     15900
-    ],
-    [
-     "IPM6-256",
-     "256 جيجابايت",
-     "256 GB",
-     25900,
-     null,
-     10,
-     20900
-    ]
-   ],
-   "w": 7,
-   "photo": "b-GxqNTloyQ",
    "source": [
     "https://support.apple.com/en-us/111886"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:IPad_Mini_6_-_1.jpg"
+   ]
+  },
+  {
+   "slug": "ipad-10",
+   "name": "iPad 10th generation",
+   "specs": [
+    [
+     "Screen",
+     "10.9-inch, 2360×1640"
+    ],
+    [
+     "Processor",
+     "A14 Bionic"
+    ],
+    [
+     "Weight",
+     "477 g"
+    ],
+    [
+     "Battery",
+     "Up to 10 hours of web or video"
+    ],
+    [
+     "Ports",
+     "USB-C"
+    ]
+   ],
+   "source": [
+    "https://support.apple.com/en-us/111840"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:IPad_10th_Generation_2024.jpg"
+   ]
+  },
+  {
+   "slug": "sony-wh-1000xm3",
+   "name": "Sony WH-1000XM3",
+   "specs": [
+    [
+     "Noise cancelling",
+     "Active"
+    ],
+    [
+     "Battery",
+     "Up to 30 hours with cancelling on"
+    ],
+    [
+     "Connection",
+     "Bluetooth 4.2"
+    ],
+    [
+     "Weight",
+     "255 g"
+    ]
+   ],
+   "source": [
+    "https://www.sony.com/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm3/specifications",
+    "https://www.sony.co.uk/electronics/support/wireless-headphones-bluetooth-headphones/wh-1000xm3/specifications"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.4.jpg",
+    "https://commons.wikimedia.org/wiki/File:Sony-WH-1000XM3-kabellose-Bluetooth-Noise-Cancelling-Kopfhoerer.2.jpg"
    ]
   },
   {
    "slug": "airpods-max",
-   "cat": "audio",
-   "ar": "إيربودز ماكس",
-   "en": "AirPods Max",
-   "tar": "سماعة رأس بعزل ضوضاء",
-   "ten": "Over-ear headphones with noise cancelling",
-   "dar": "سماعة رأس بعزل نشط للضوضاء، وتشتغل حتى 20 ساعة في الشحنة. وزنها 386 جرام، أثقل من سماعة سوني.",
-   "den": "Over-ear headphones with active noise cancelling and up to 20 hours per charge. They weigh 386 g, more than the Sony pair.",
-   "feat": false,
-   "age": 100,
-   "at": {
-    "battery_h": 20,
-    "anc": true,
-    "wireless": true,
-    "uses": [
-     "home",
-     "work"
-    ],
-    "keywords": "سماعة سماعات هيدفون headphones headset بلوتوث عزل apple airpods ابل آبل ايربودز"
-   },
-   "sp": [
+   "name": "AirPods Max",
+   "specs": [
     [
-     "عزل الضوضاء",
      "Noise cancelling",
-     "نشط",
      "Active"
     ],
     [
-     "البطارية",
      "Battery",
-     "حتى 20 ساعة",
      "Up to 20 hours"
     ],
     [
-     "الاتصال",
      "Connection",
-     "بلوتوث 5.0",
      "Bluetooth 5.0"
     ],
     [
-     "الوزن",
      "Weight",
-     "386 جرام",
      "386 g"
     ]
    ],
-   "va": [
-    [
-     "APMAX",
-     "النسخة الأساسية",
-     "Standard",
-     27900,
-     null,
-     6,
-     22900
-    ]
-   ],
-   "w": 8,
-   "photo": "ax23KYiUdJc",
    "source": [
     "https://support.apple.com/en-us/121205"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:Apple_airpods_max_2.jpg"
    ]
   },
   {
-   "slug": "sony-wh-1000xm5",
-   "cat": "audio",
-   "ar": "سوني WH-1000XM5",
-   "en": "Sony WH-1000XM5",
-   "tar": "عزل ضوضاء، وشحنة تدوم 30 ساعة",
-   "ten": "Noise cancelling, 30 hours per charge",
-   "dar": "سماعة رأس خفيفة بعزل نشط للضوضاء. شحن 3 دقائق يكفي حوالي ساعة تشغيل.",
-   "den": "Light over-ear headphones with active noise cancelling. A 3-minute charge gives about one hour of playback.",
-   "feat": true,
-   "age": 120,
-   "at": {
-    "battery_h": 30,
-    "anc": true,
-    "wireless": true,
-    "uses": [
-     "study",
-     "work",
-     "travel"
-    ],
-    "keywords": "سماعة سماعات هيدفون headphones headset بلوتوث عزل sony سوني xm5"
-   },
-   "sp": [
+   "slug": "airpods-pro-2",
+   "name": "AirPods Pro 2",
+   "specs": [
     [
-     "عزل الضوضاء",
      "Noise cancelling",
-     "نشط",
      "Active"
     ],
     [
-     "البطارية",
      "Battery",
-     "حتى 30 ساعة مع العزل",
-     "Up to 30 hours with cancelling on"
+     "6 hours, 30 with the case"
     ],
     [
-     "الاتصال",
+     "Resistance",
+     "Sweat and water"
+    ],
+    [
      "Connection",
-     "بلوتوث 5.2",
-     "Bluetooth 5.2"
+     "Bluetooth 5.3"
+    ]
+   ],
+   "source": [
+    "https://support.apple.com/en-us/111851",
+    "https://support.apple.com/en-us/111834"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:AirPods_Pro_(2nd_generation).jpg"
+   ]
+  },
+  {
+   "slug": "homepod-2",
+   "name": "HomePod 2nd generation",
+   "specs": [
+    [
+     "Speakers",
+     "4-inch woofer and 5 tweeters"
     ],
     [
-     "الوزن",
-     "Weight",
-     "250 جرام تقريبًا",
-     "About 250 g"
-    ]
-   ],
-   "va": [
+     "Connection",
+     "Wi-Fi and Bluetooth 5.0"
+    ],
     [
-     "XM5",
-     "النسخة الأساسية",
-     "Standard",
-     15900,
-     17900,
-     27,
-     12600
+     "Weight",
+     "2.3 kg"
+    ],
+    [
+     "Supply",
+     "Mains only"
     ]
    ],
-   "w": 12,
-   "photo": "SHEUuUAZrDE",
    "source": [
-    "https://helpguide.sony.net/mdr/wh1000xm5/v1/en/contents/TP1000541014.html",
-    "https://www.sony.co.uk/electronics/headband-headphones/wh-1000xm5/specifications"
+    "https://support.apple.com/en-us/111843"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:HomePod_2024.jpg"
    ]
   },
   {
    "slug": "homepod-mini",
-   "cat": "audio",
-   "ar": "هوم بود ميني",
-   "en": "HomePod mini",
-   "tar": "سماعة صغيرة للبيت",
-   "ten": "A small speaker for the home",
-   "dar": "سماعة منزلية ارتفاعها 8.4 سم، وتشتغل بالكهرباء بدون بطارية. محتاجة آيفون أو آيباد لتشغيلها أول مرة.",
-   "den": "A home speaker 8.4 cm tall. It runs on mains power and has no battery. You need an iPhone or iPad to set it up.",
-   "feat": false,
-   "age": 85,
-   "at": {
-    "wireless": true,
-    "portable": false,
-    "uses": [
-     "home"
-    ],
-    "keywords": "سماعة سبيكر مكبر صوت speaker بلوتوث منزل apple ابل آبل homepod هوم بود"
-   },
-   "sp": [
+   "name": "HomePod mini",
+   "specs": [
     [
-     "المقاس",
      "Size",
-     "8.4 × 9.8 سم",
      "8.4 × 9.8 cm"
     ],
     [
-     "الاتصال",
      "Connection",
-     "واي فاي وبلوتوث 5.0",
      "Wi-Fi and Bluetooth 5.0"
     ],
     [
-     "الوزن",
      "Weight",
-     "345 جرام",
      "345 g"
     ],
     [
-     "الطاقة",
      "Supply",
-     "كهرباء فقط",
      "Mains only"
     ]
    ],
-   "va": [
-    [
-     "HPMINI",
-     "النسخة الأساسية",
-     "Standard",
-     6900,
-     null,
-     33,
-     5300
-    ]
-   ],
-   "w": 9,
-   "photo": "sz6W3auVnHQ",
    "source": [
     "https://support.apple.com/en-us/111914"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:HomePod_mini_2024.jpg"
    ]
   },
   {
    "slug": "studio-display-27",
-   "cat": "monitors",
-   "ar": "آبل ستوديو ديسبلاي 27",
-   "en": "Apple Studio Display 27",
-   "tar": "شاشة 27 بوصة بدقة 5K",
-   "ten": "A 27-inch 5K monitor",
-   "dar": "شاشة 5K بكاميرا وست سماعات. كابل واحد ينقل الصورة ويشحن اللابتوب.",
-   "den": "A 5K monitor with a camera and six speakers. One cable carries the picture and charges the laptop.",
-   "feat": true,
-   "age": 115,
-   "at": {
-    "inch": 27,
-    "resolution": "5K",
-    "uses": [
-     "work",
-     "design"
-    ],
-    "keywords": "شاشة مونيتور monitor screen display 5k apple ابل آبل"
-   },
-   "sp": [
+   "name": "Apple Studio Display 27",
+   "specs": [
     [
-     "المقاس",
      "Size",
-     "27 بوصة",
      "27 inches"
     ],
     [
-     "الدقة",
      "Resolution",
-     "5120×2880",
      "5120×2880"
     ],
     [
-     "الكاميرا",
      "Camera",
-     "12 ميجابكسل",
      "12 MP"
     ],
     [
-     "المنافذ",
      "Ports",
-     "Thunderbolt 3 بقدرة 96 واط، 3 USB-C",
      "Thunderbolt 3 with 96 W, 3 USB-C"
     ]
    ],
-   "va": [
-    [
-     "ASD27",
-     "النسخة الأساسية",
-     "Standard",
-     84900,
-     null,
-     14,
-     70500
-    ]
-   ],
-   "w": 6,
-   "photo": "pV2SB9Qa-NE",
    "source": [
     "https://support.apple.com/en-us/111890"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:Apple_Studio_Display_2024.jpg"
    ]
   },
   {
-   "slug": "mx-master-3",
-   "cat": "accessories",
-   "ar": "لوجيتك MX ماستر 3",
-   "en": "Logitech MX Master 3",
-   "tar": "ماوس مريح للشغل الطويل",
-   "ten": "A comfortable mouse for long work days",
-   "dar": "ماوس لاسلكي يشتغل على معظم الأسطح، حتى الزجاج. شحن دقيقة واحدة يكفي 3 ساعات.",
-   "den": "A wireless mouse that works on most surfaces, even glass. A one-minute charge gives three hours of use.",
-   "feat": false,
-   "age": 90,
-   "at": {
-    "wireless": true,
-    "uses": [
-     "work",
-     "design"
-    ],
-    "keywords": "ماوس فأرة mouse لاسلكي بلوتوث logitech لوجيتك"
-   },
-   "sp": [
+   "slug": "magic-keyboard",
+   "name": "Magic Keyboard",
+   "specs": [
     [
-     "الدقة",
-     "Precision",
-     "من 200 إلى 4000 نقطة",
-     "200 to 4,000 dpi"
+     "Letters",
+     "English"
     ],
     [
-     "البطارية",
+     "Connection",
+     "Bluetooth"
+    ],
+    [
      "Battery",
-     "حتى 70 يومًا",
+     "About a month or more"
+    ]
+   ],
+   "source": [
+    "https://support.apple.com/en-us/121955"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:Apple_Magic_Keyboard_-_US.jpg"
+   ]
+  },
+  {
+   "slug": "mx-master-3s",
+   "name": "Logitech MX Master 3S",
+   "specs": [
+    [
+     "Precision",
+     "Up to 8,000 dpi"
+    ],
+    [
+     "Connection",
+     "Bluetooth or USB receiver"
+    ],
+    [
+     "Battery",
      "Up to 70 days"
     ],
     [
-     "الوزن",
      "Weight",
-     "141 جرام",
      "141 g"
     ]
    ],
-   "va": [
-    [
-     "MXM3",
-     "النسخة الأساسية",
-     "Standard",
-     4900,
-     5600,
-     46,
-     3700
-    ]
-   ],
-   "w": 13,
-   "photo": "UihqZIiVcxY",
    "source": [
-    "https://www.logitech.com/content/dam/logitech/en/business/pdf/mx-master-3-for-business-data-sheet-w11.pdf"
+    "https://support.logi.com/hc/en-us/articles/5218070669847-Specification-MX-Master-3S"
+   ],
+   "photos": [
+    "https://commons.wikimedia.org/wiki/File:Logitech_MX_Master_3S_HS01.jpg"
    ]
-  }
- ],
- "waiting_for_photo": [
-  {
-   "product": "MacBook Pro",
-   "photo": "UkpTGYox6RM",
-   "confirm": "size and chip year"
-  },
-  {
-   "product": "Dell XPS",
-   "photo": "TxXuh_hAFd8",
-   "confirm": "model"
-  },
-  {
-   "product": "ASUS ROG Strix",
-   "photo": "O_UDOY0gM1Q",
-   "confirm": "model"
-  },
-  {
-   "product": "iPad",
-   "photo": "AwpxJRrVjM4",
-   "confirm": "generation"
-  },
-  {
-   "product": "AirPods Pro",
-   "photo": "Mc5EwlPC3zA",
-   "confirm": "generation"
-  },
-  {
-   "product": "HomePod",
-   "photo": "Fj7l30GcAEQ",
-   "confirm": "1st or 2nd generation"
-  },
-  {
-   "product": "Magic Keyboard",
-   "photo": "PXaQXThG1FY",
-   "confirm": "with or without Touch ID and number keys"
   }
  ]
 }

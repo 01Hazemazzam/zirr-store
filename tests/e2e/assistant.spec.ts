@@ -57,11 +57,11 @@ test("suggests real products inside the budget, and keeps the chat after a reloa
 
 test("compares two products in Arabic", async ({ page }) => {
   await open(page, "ar");
-  await ask(page, "قارن بين نواة إير 14 ورمال 15");
+  await ask(page, "قارن بين ماك بوك إير 13 M2 وماك بوك برو 14 M3");
   const table = panel(page).getByRole("table");
   await expect(table).toBeVisible();
   await expect(table).toContainText("38,900");
-  await expect(table).toContainText("31,500");
+  await expect(table).toContainText("64,900");
 });
 
 test("answers the return policy from the settings", async ({ page }) => {

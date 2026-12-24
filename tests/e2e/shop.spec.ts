@@ -112,28 +112,28 @@ test.describe("catalog", () => {
 
     if (phone) await page.getByRole("button", { name: "Filters" }).click();
     const filters = phone ? page.getByRole("dialog", { name: "Filters" }) : page.getByRole("complementary");
-    await filters.getByLabel("To", { exact: true }).fill("٤٠٠٠٠");
+    await filters.getByLabel("To", { exact: true }).fill("٦٠٠٠٠");
     await filters.getByRole("button", { name: phone ? "Show results" : "Apply" }).click();
-    await expect(page).toHaveURL(/\/en\/shop\/laptops\?max=40000$/);
-    await expect(page.getByRole("heading", { name: "Rimal 15" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Sahm 16" })).toHaveCount(0);
+    await expect(page).toHaveURL(/\/en\/shop\/laptops\?max=60000$/);
+    await expect(page.getByRole("heading", { name: "ROG Strix G15" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "MacBook Pro 14 M3" })).toHaveCount(0);
 
     await page.getByLabel("Sort by").selectOption("price_asc");
-    await expect(page).toHaveURL(/max=40000&sort=price_asc/);
+    await expect(page).toHaveURL(/max=60000&sort=price_asc/);
     await page.reload();
     await expect(page.getByLabel("Sort by")).toHaveValue("price_asc");
-    // Other products may exist in a shared database, so compare the two seeded ones: 26,900 comes before 31,500.
+    // Other products may exist in a shared database, so compare the two seeded ones: 38,900 comes before 59,900.
     const names = await page.getByRole("main").getByRole("heading", { level: 3 }).allTextContents();
-    expect(names.indexOf("Nawa Mini 13")).toBeGreaterThan(-1);
-    expect(names.indexOf("Nawa Mini 13")).toBeLessThan(names.indexOf("Rimal 15"));
+    expect(names.indexOf("MacBook Air 13 M2")).toBeGreaterThan(-1);
+    expect(names.indexOf("MacBook Air 13 M2")).toBeLessThan(names.indexOf("ROG Strix G15"));
 
     await page.goBack();
-    await expect(page).toHaveURL(/\?max=40000$/);
+    await expect(page).toHaveURL(/\?max=60000$/);
     await expect(page.getByLabel("Sort by")).toHaveValue("popular");
 
-    await page.getByRole("searchbox", { name: "Search products" }).fill("rimal");
+    await page.getByRole("searchbox", { name: "Search products" }).fill("rog");
     await page.getByRole("searchbox", { name: "Search products" }).press("Enter");
-    await expect(page).toHaveURL(/q=rimal&max=40000/);
+    await expect(page).toHaveURL(/q=rog&max=60000/);
     await expect(page.getByRole("status").filter({ hasText: "1 product" })).toBeVisible();
     await expectNothingClipped(page);
   });
@@ -172,12 +172,12 @@ test.describe("catalog", () => {
 
 test.describe("product", () => {
   test("choosing a version changes price and address, and adding updates the cart number", async ({ page }) => {
-    await page.goto("/en/product/nawa-air-14");
-    await page.getByRole("radio", { name: /1 TB/ }).check();
-    await expect(page).toHaveURL(/\?v=NA14-1T/);
-    await expect(page.getByText("Product code: NA14-1T")).toBeVisible();
+    await page.goto("/en/product/macbook-air-13-m2");
+    await page.getByRole("radio", { name: /512 GB/ }).check();
+    await expect(page).toHaveURL(/\?v=MBA13M2-512/);
+    await expect(page.getByText("Product code: MBA13M2-512")).toBeVisible();
     await page.reload();
-    await expect(page.getByRole("radio", { name: /1 TB/ })).toBeChecked();
+    await expect(page.getByRole("radio", { name: /512 GB/ })).toBeChecked();
 
     const data = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
     expect(data["@type"]).toBe("Product");
@@ -191,12 +191,12 @@ test.describe("product", () => {
   });
 
   test("gallery works from the keyboard", async ({ page }) => {
-    await page.goto("/en/product/nawa-air-14");
+    await page.goto("/en/product/macbook-air-13-m2");
     await page.getByRole("list", { name: "Product pictures" }).focus();
     await page.keyboard.press("ArrowRight");
-    await expect(page.getByRole("button", { name: "Picture 2 of 4" })).toHaveAttribute("aria-current", "true");
-    await page.getByRole("button", { name: "Picture 4 of 4" }).click();
-    await expect(page.getByRole("button", { name: "Picture 4 of 4" })).toHaveAttribute("aria-current", "true");
+    await expect(page.getByRole("button", { name: "Picture 2 of 3" })).toHaveAttribute("aria-current", "true");
+    await page.getByRole("button", { name: "Picture 3 of 3" }).click();
+    await expect(page.getByRole("button", { name: "Picture 3 of 3" })).toHaveAttribute("aria-current", "true");
   });
 
   test("low stock shows a number, no stock blocks buying, hidden products are 404", async ({ page }) => {
@@ -222,8 +222,8 @@ test.describe("product", () => {
 
   test("the phone bar appears after the main button and leaves when you go back up", async ({ page }, info) => {
     test.skip(info.project.name !== "phone", "phones only");
-    await page.goto("/en/product/nawa-air-14");
-    const bar = page.getByRole("button", { name: "Add to cart, Nawa Air 14" });
+    await page.goto("/en/product/macbook-air-13-m2");
+    const bar = page.getByRole("button", { name: "Add to cart, MacBook Air 13 M2" });
     await expect(bar).toHaveCount(0);
     await page.getByRole("heading", { name: "Specifications" }).scrollIntoViewIfNeeded();
     await expect(bar).toBeVisible();
@@ -466,7 +466,7 @@ test("policies, about, sitemap and robots", async ({ page, request }) => {
   await expectNothingClipped(page);
 
   const map = await (await request.get("/sitemap.xml")).text();
-  expect(map).toContain("/ar/product/nawa-air-14");
+  expect(map).toContain("/ar/product/macbook-air-13-m2");
   expect(map).not.toContain("/checkout");
   expect(await (await request.get("/robots.txt")).text()).toContain("Disallow: /ar/order/");
 });

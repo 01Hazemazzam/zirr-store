@@ -141,9 +141,9 @@ describe("admin", () => {
 describe("search", () => {
   it("ignores Arabic spelling differences and treats wildcards as text", async () => {
     const find = async (q: string) => ((await must(guest().rpc("catalog", { p_query: q }))) as { slug: string }[]).map((r) => r.slug);
-    expect(await find("نواه اير")).toContain("nawa-air-14");
-    expect(await find("سماعه")).toContain("hams-h1");
-    expect(await find("LAPTOP rimal")).toEqual(["rimal-15"]);
+    expect(await find("ماك بوك اير")).toContain("macbook-air-13-m2");
+    expect(await find("سماعه")).toContain("sony-wh-1000xm3");
+    expect(await find("LAPTOP rog")).toEqual(["rog-strix-g15"]);
     expect(await find("%")).toEqual(await find(""));
     expect(await find("zzzz")).toEqual([]);
     expect(slug).toBeTruthy();

@@ -53,18 +53,18 @@ export function reason(r: Recommendation, use: Use, budget: number, l: Locale): 
     return l === "ar" ? `لا يوجد لابتوب متوفر في حدود ${b}. الأقرب سعره ${price}.` : `No laptop in stock costs ${b} or less. The closest costs ${price}.`;
   }
   const ar: Record<Use, string> = {
-    travel: `للسفر: وزنه ${kg} كجم بس، وبطاريته حتى ${h} ساعة بعيد عن الشاحن.`,
-    study: `للدراسة: وزنه ${kg} كجم فسهل تشيله كل يوم، وبطاريته حتى ${h} ساعة.`,
-    work: `للشغل: ${ram} جيجابايت ذاكرة للبرامج المفتوحة مع بعض، وبطارية حتى ${h} ساعة.`,
+    travel: `للسفر: وزنه ${kg} كجم بس${h ? `، وبطاريته حتى ${h} ساعة بعيد عن الشاحن` : ""}.`,
+    study: `للدراسة: وزنه ${kg} كجم فسهل تشيله كل يوم${h ? `، وبطاريته حتى ${h} ساعة` : ""}.`,
+    work: `للشغل: ${ram} جيجابايت ذاكرة للبرامج المفتوحة مع بعض${h ? `، وبطارية حتى ${h} ساعة` : ""}.`,
     design: `للتصميم: بطاقة رسومات منفصلة ${gpu} جيجابايت، و${ram} جيجابايت ذاكرة للملفات الكبيرة.`,
-    gaming: `للألعاب: بطاقة رسومات منفصلة ${gpu} جيجابايت. في المقابل وزنه ${kg} كجم وبطاريته حتى ${h} ساعة.`,
+    gaming: `للألعاب: بطاقة رسومات منفصلة ${gpu} جيجابايت. في المقابل وزنه ${kg} كجم${h ? ` وبطاريته حتى ${h} ساعة` : ""}.`,
   };
   const en: Record<Use, string> = {
-    travel: `For travel: only ${kg} kg to carry, and up to ${h} hours away from a charger.`,
-    study: `For study: at ${kg} kg it is easy to carry every day, and the battery lasts up to ${h} hours.`,
-    work: `For work: ${ram} GB of memory for many open programs, and up to ${h} hours of battery.`,
+    travel: `For travel: only ${kg} kg to carry${h ? `, and up to ${h} hours away from a charger` : ""}.`,
+    study: `For study: at ${kg} kg it is easy to carry every day${h ? `, and the battery lasts up to ${h} hours` : ""}.`,
+    work: `For work: ${ram} GB of memory for many open programs${h ? `, and up to ${h} hours of battery` : ""}.`,
     design: `For design: dedicated ${gpu} GB graphics, and ${ram} GB of memory for large files.`,
-    gaming: `For gaming: dedicated ${gpu} GB graphics. In return it weighs ${kg} kg and lasts up to ${h} hours.`,
+    gaming: `For gaming: dedicated ${gpu} GB graphics. In return it weighs ${kg} kg${h ? ` and lasts up to ${h} hours` : ""}.`,
   };
   return (l === "ar" ? ar : en)[use];
 }

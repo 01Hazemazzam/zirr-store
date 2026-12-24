@@ -1,7 +1,7 @@
 # Zirr
 
 An electronics store in Arabic and English, with a shopping assistant and a business dashboard.
-It is a **portfolio demo**: the brand, products and prices are fictional, and no order is shipped.
+It is a **portfolio demo**: the store and its prices are invented, the products are real, and no order is shipped. It is not affiliated with the brands it shows.
 
 | Part | What it does |
 |---|---|
@@ -76,9 +76,10 @@ Nothing has been deployed yet. These steps follow the official tools but have no
 - Emails for order updates.
 - A person behind "talk to a human". The assistant says so. Add a support email in admin settings to change this.
 
-**Must be replaced before real use:** the name Zirr, demo products and prices, support contact, policies reviewed by a lawyer, and a card gateway if you need one.
+**Must be replaced before real use:** the name Zirr, demo prices, product photos (use the makers' own), support contact, policies reviewed by a lawyer, and a card gateway if you need one.
 
 ## More
 
 - [What it must do](docs/PRD.md), [how it is built](docs/ARCHITECTURE.md), [database](docs/DATABASE_SCHEMA.md), [plan](docs/IMPLEMENTATION_PLAN.md), [progress](PROGRESS.md)
-- Product pictures were made for this project in Blender with free CC0 materials from Poly Haven. The scripts are in `tools/renders`.
+- Product pictures are photographs from Wikimedia Commons with the background changed (scripts in `tools/photos`). Authors and licences are listed on the About page and in `src/lib/photo-credits.ts`. Keep that list if you reuse the pictures.
+- The room at the top of the homepage was made in Blender with free CC0 materials from Poly Haven (scripts in `tools/renders`).
