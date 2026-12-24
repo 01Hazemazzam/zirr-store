@@ -48,6 +48,8 @@ pnpm test:e2e    # real browser, desktop and phone (needs Chrome)
 
 ## Put it online (Supabase + Vercel)
 
+Quick way: sign in to both tools (`supabase login`, `vercel login`), run `pnpm online` once, then `vercel deploy --prod`. The steps below do the same by hand.
+
 Nothing has been deployed yet. These steps follow the official tools but have not been run on a hosted project.
 
 1. Create a Supabase project. Then:
