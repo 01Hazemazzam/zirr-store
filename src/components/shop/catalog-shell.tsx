@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState, useTransition } from "react";
-import { Search, SlidersHorizontal, X } from "lucide-react";
+import { ChevronDown, Search, SlidersHorizontal, X } from "lucide-react";
 import { pick, type Locale } from "@/lib/i18n";
 import { common } from "@/lib/i18n/common";
 import { shop } from "@/lib/i18n/shop";
@@ -110,9 +110,12 @@ export function CatalogShell({ locale, category, categories, params, summary, ch
         </Button>
         <div className="flex flex-1 items-center gap-2 md:flex-none">
           <label htmlFor="catalog-sort" className="sr-only md:not-sr-only md:whitespace-nowrap md:text-muted-foreground">{t.sortLabel}</label>
-          <select id="catalog-sort" value={params.sort} onChange={(e) => go({ sort: e.target.value as CatalogParams["sort"] })} className="h-[3.25rem] w-full cursor-pointer rounded-full border border-input bg-white px-4 text-base">
-            {sortOptions.map((s) => <option key={s} value={s}>{t.sorts[s]}</option>)}
-          </select>
+          <span className="relative w-full">
+            <select id="catalog-sort" value={params.sort} onChange={(e) => go({ sort: e.target.value as CatalogParams["sort"] })} className="h-[3.25rem] w-full cursor-pointer appearance-none rounded-full border border-input bg-white ps-5 pe-12 text-base">
+              {sortOptions.map((s) => <option key={s} value={s}>{t.sorts[s]}</option>)}
+            </select>
+            <ChevronDown aria-hidden className="pointer-events-none absolute end-4 top-1/2 size-5 -translate-y-1/2" />
+          </span>
         </div>
       </div>
 

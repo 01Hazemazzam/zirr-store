@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { createClient } from "@supabase/supabase-js";
 import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { parse } from "../../scripts/env-file";
+import { settled } from "./settled";
 
 const env = parse(readFileSync(".env.local", "utf8"));
 const db = createClient(env.NEXT_PUBLIC_SUPABASE_URL, env.SUPABASE_SECRET_KEY, { auth: { persistSession: false } });
@@ -13,7 +14,7 @@ type Saved = Awaited<ReturnType<Awaited<ReturnType<Browser["newContext"]>>["stor
 
 async function signInAdmin(page: Page) {
   await page.goto("/en/admin/login");
-  await page.waitForLoadState("networkidle");
+  await settled(page);
   await page.getByLabel("Email").fill(env.ADMIN_EMAIL);
   await page.getByLabel("Password").fill(env.ADMIN_PASSWORD);
   await page.getByRole("button", { name: "Sign in" }).click();
@@ -23,7 +24,7 @@ async function signInAdmin(page: Page) {
 async function open(page: Page, path: string) {
   await page.goto(path);
   // Forms answer only once the page is interactive.
-  await page.waitForLoadState("networkidle");
+  await settled(page);
 }
 
 const panel = (page: Page, heading: string) => page.locator("section").filter({ has: page.getByRole("heading", { name: heading, exact: true }) });
@@ -95,7 +96,7 @@ test.describe("access", () => {
     const id = page.url().split("/").pop()!;
 
     // Switch the controls back on by hand: the server has to refuse on its own.
-    await page.waitForLoadState("networkidle");
+    await settled(page);
     await page.evaluate(() => document.querySelectorAll("fieldset[disabled], button[disabled]").forEach((el) => el.removeAttribute("disabled")));
     await confirm.click();
     await expect(page.getByRole("alert").filter({ hasText: "Nothing was changed" })).toBeVisible();
@@ -264,7 +265,7 @@ test.describe.serial("the owner runs the store", () => {
     await open(page, "/en/admin/inventory?state=out");
     await page.getByRole("link", { name, exact: true }).click();
     await page.waitForURL(new RegExp(`/admin/inventory/${variant}$`));
-    await page.waitForLoadState("networkidle");
+    await settled(page);
     const adjust = panel(page, "Change the quantity");
     await field(adjust, "Quantity").fill("10");
     await field(adjust, "Note (optional)").fill("e2e delivery");
@@ -300,7 +301,7 @@ test.describe.serial("the owner runs the store", () => {
     await open(page, `/en/admin/orders?q=${order.number}`);
     await page.getByRole("link", { name: order.number }).click();
     await page.waitForURL(new RegExp(order.id));
-    await page.waitForLoadState("networkidle");
+    await settled(page);
     await expect(page.getByRole("button", { name: "Mark delivered" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Refund" })).toHaveCount(0);
 
@@ -371,7 +372,7 @@ test.describe.serial("the owner runs the store", () => {
     await field(page, "Code").fill(code.toLowerCase());
     await page.getByRole("button", { name: "Create coupon" }).click();
     await page.waitForURL(/\/admin\/coupons$/);
-    await page.waitForLoadState("networkidle");
+    await settled(page);
     const row = await db.from("coupons").select("value, starts_at, is_active").eq("code", code).single();
     // 10:00 in Cairo, which is two hours ahead of UTC in January.
     expect(row.data).toMatchObject({ value: 12, is_active: true });

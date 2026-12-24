@@ -20,7 +20,7 @@ export const home = dictionary({
     audioTitle: "عزل ضوضاء نشط",
     tabletTitle: "شاشة 8.3 بوصة في 293 جرام",
     statement: "كل سعر ومواصفة هنا من بيانات المتجر نفسها. المساعد يقرأ نفس البيانات، ولو مش عارف حاجة هيقول لك إنه مش عارف.",
-    laptopsTitle: "أربع لابتوبات، وكل واحد له سبب", allLaptops: "كل اللابتوبات", view: "شوف {n}",
+    laptopsTitle: "أربع لابتوبات، وكل واحد له سبب", allLaptops: "كل اللابتوبات", view: "شوف اللابتوب",
     weight: "الوزن", battery: "البطارية", memory: "الذاكرة", graphics: "ذاكرة الرسومات", screen: "الشاشة", inch: "بوصة",
     kg: "كجم", hours: "ساعة", gb: "جيجا",
     why: {
@@ -59,7 +59,7 @@ export const home = dictionary({
     audioTitle: "Active noise cancelling",
     tabletTitle: "An 8.3-inch screen at 293 g",
     statement: "Every price and spec here comes from the store's own data. The assistant reads the same data, and when it does not know something, it says so.",
-    laptopsTitle: "Four laptops, each with a reason", allLaptops: "All laptops", view: "View {n}",
+    laptopsTitle: "Four laptops, each with a reason", allLaptops: "All laptops", view: "View laptop",
     weight: "Weight", battery: "Battery", memory: "Memory", graphics: "Graphics memory", screen: "Screen", inch: "inches",
     kg: "kg", hours: "hours", gb: "GB",
     why: {

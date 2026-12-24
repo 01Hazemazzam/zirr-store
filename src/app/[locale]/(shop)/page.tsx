@@ -141,7 +141,7 @@ export default async function HomePage({ params }: Props) {
         <CardStack className="no-bar mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 max-md:scroll-px-4 md:wrap md:mt-14 md:flex-col md:gap-[18vh] md:overflow-visible">
           {laptops.map((p, i) => (
             <div key={p.id} data-stack className="w-[84vw] max-w-sm shrink-0 snap-start md:sticky md:w-auto md:max-w-none" style={{ top: `calc(6.5rem + ${i * 0.9}rem)` }}>
-              <article className="group relative grid h-full origin-top grid-rows-[auto_1fr] overflow-hidden rounded-2xl bg-muted md:h-[min(35rem,78vh)] md:grid-cols-[1.35fr_1fr] md:grid-rows-1">
+              <article className="group relative grid h-full origin-top grid-rows-[auto_1fr] overflow-hidden rounded-2xl bg-[#f8f3ec] md:h-[min(35rem,78vh)] md:grid-cols-[1.35fr_1fr] md:grid-rows-1">
                 <div className="relative aspect-[4/3] overflow-hidden bg-wall md:aspect-auto"><Image src={`/img/home/real-${p.slug}.webp`} alt="" fill sizes="(max-width: 768px) 84vw, 57vw" className="object-cover object-[50%_55%] transition-transform duration-700 ease-out group-hover:scale-105" /></div>
                 <div className="flex flex-col justify-between gap-6 p-6 md:gap-8 md:p-10">
                   <div>
@@ -157,7 +157,7 @@ export default async function HomePage({ params }: Props) {
                     </dl>
                     <div className="mt-6 flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
                       <Price price={p.price} was={p.compare_at_price} locale={locale} className="text-xl md:text-2xl" />
-                      <span aria-hidden className={cn(buttonVariants(), "group-hover:bg-sea")}>{t.view.replace("{n}", pick(p, "name", locale))}</span>
+                      <span aria-hidden className={cn(buttonVariants(), "group-hover:bg-sea")}>{t.view}</span>
                     </div>
                   </div>
                 </div>

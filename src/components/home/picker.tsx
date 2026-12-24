@@ -55,10 +55,10 @@ export function Picker({ products, locale }: { products: ProductCardData[]; loca
               <AskButton size="sm" variant="secondary" question={locale === "ar" ? `كلمني أكتر عن ${name}، هل يناسب ${t[use]}؟` : `Tell me more about the ${name}. Is it right for ${t[use].toLowerCase()}?`}>{t.askMore}</AskButton>
             </div>
           </div>
-          <div className="relative min-h-60 flex-1 overflow-hidden bg-wall md:min-h-80">
+          <div className="relative aspect-[5/4] w-full flex-1 overflow-hidden bg-wall">
             <AnimatePresence initial={false}>
               <motion.div key={r.best.slug} className="absolute inset-0" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.45 }}>
-                {r.best.image && <Image src={r.best.image} alt="" fill sizes="(max-width: 1024px) 90vw, 600px" className="object-cover object-[50%_55%]" />}
+                {r.best.image && <Image src={`/img/home/real-${r.best.slug}.webp`} alt="" fill sizes="(max-width: 1024px) 90vw, 600px" className="object-cover object-[50%_55%]" />}
               </motion.div>
             </AnimatePresence>
           </div>

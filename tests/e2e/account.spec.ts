@@ -2,6 +2,7 @@ import { createHash, randomUUID } from "node:crypto";
 import { createServerClient } from "@supabase/ssr";
 import { expect, test, type Page } from "@playwright/test";
 import { cart, env, guest, must, order, product, stock, system } from "../db/helpers";
+import { settled } from "./settled";
 
 // Every account here is made by the test and removed afterwards, including the stand-ins for the demo and owner roles.
 const made = { emails: [] as string[], users: [] as string[], products: [] as string[], carts: [] as string[] };
@@ -93,7 +94,7 @@ async function ship(orderId: string) {
 /** Waits for React, so a click is handled by the page and not by the browser alone. */
 async function open(page: Page, path: string) {
   await page.goto(path);
-  await page.waitForLoadState("networkidle");
+  await settled(page);
 }
 
 /** The store's main hides sideways overflow, so page width alone would not show a clipped layout. */
@@ -178,7 +179,7 @@ test.describe("access", () => {
       await page.goto(`/en/${path}`);
       await expect(page).toHaveURL(new RegExp(`/en/account/login\\?next=%2Fen%2F${next}$`));
     }
-    await page.waitForLoadState("networkidle");
+    await settled(page);
     await signInForm(page, who.email);
     await expect(page).toHaveURL(/\/en\/account\/addresses$/);
     await expect(page.getByRole("heading", { level: 1, name: "Addresses" })).toBeVisible();
@@ -255,7 +256,7 @@ test.describe("account", () => {
     await page.getByRole("button", { name: "Save details" }).click();
     await expect(saved(page, "Saved")).toBeVisible();
     await page.reload();
-    await page.waitForLoadState("networkidle");
+    await settled(page);
     await expect(page.getByLabel("Mobile number")).toHaveValue("01012345678");
     await expect(page.getByLabel("Full name")).toHaveValue("Salma Test");
 

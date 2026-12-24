@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { expect, test, type Page } from "@playwright/test";
 import { cart, customer, env, must, order, product, system } from "../db/helpers";
+import { settled } from "./settled";
 
 // Without an AI key the assistant runs in basic mode. With a key its wording varies,
 // so these tests look at the cards and figures, which come from the store either way.
@@ -28,7 +29,7 @@ test.afterAll(async () => {
 const panel = (page: Page) => page.getByRole("dialog", { name: /Zirr assistant|مساعد/ });
 async function open(page: Page, locale: "ar" | "en") {
   await page.goto(`/${locale}`);
-  await page.waitForLoadState("networkidle");
+  await settled(page);
   await page.getByRole("button", { name: locale === "ar" ? "اسأل المساعد" : "Ask the assistant", exact: true }).first().click();
   await expect(panel(page)).toBeVisible();
 }
@@ -91,7 +92,7 @@ test("visitors of the shared demo account never see each other's chat", async ({
     const context = await browser.newContext({ baseURL: "http://localhost:3000" });
     const page = await context.newPage();
     await page.goto("/en/admin/demo");
-    await page.waitForLoadState("networkidle");
+    await settled(page);
     await page.getByRole("button", { name: "Open the demo" }).click();
     await page.waitForURL(/\/en\/admin$/);
     return { context, page };
@@ -119,16 +120,16 @@ test("refuses bad requests", async ({ page }) => {
 test("analytics: a question is answered from the figures, and the report opens", async ({ page }) => {
   test.skip(!env.DEMO_ADMIN_EMAIL, "needs the demo account");
   await page.goto("/en/admin/demo");
-  await page.waitForLoadState("networkidle");
+  await settled(page);
   await page.getByRole("button", { name: "Open the demo" }).click();
   await page.waitForURL(/\/en\/admin$/);
-  await page.waitForLoadState("networkidle");
+  await settled(page);
   await page.getByLabel("Your question").fill("How many orders did we get?");
   await page.getByRole("button", { name: "Ask", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Based on" })).toBeVisible({ timeout: 45_000 });
 
   await page.goto("/en/admin/analytics");
-  await page.waitForLoadState("networkidle");
+  await settled(page);
   await expect(page.getByRole("heading", { name: "Analytics", level: 1 })).toBeVisible();
   await expect(page.getByText("These figures come from demo orders.").first()).toBeVisible();
   expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);

@@ -24,11 +24,11 @@ def fit_bg(x,mask):
     T=np.stack([u*0+1,u,v,u*u,v*v,u*v,u**3,v**3,u*u*v,u*v*v],-1)
     idx=np.flatnonzero(mask)[::97]; c,*_=np.linalg.lstsq(T.reshape(-1,10)[idx],x.reshape(-1,3)[idx],rcond=None)
     return (T@c).clip(1,255)
-def soak(bg,im,box,mask_fn,feather=.06):
+def soak(bg,im,box,mask_fn,feather=.06,hi=1.12,lo=.84):
     """For products shot on a plain backdrop: swap that backdrop for ours and keep the photo's own shadow."""
     W,H=bg.size; bx,by,bw,bh=box; k=min(bw*W/im.width,bh*H/im.height); im=im.resize((round(im.width*k),round(im.height*k)),Image.LANCZOS)
-    x=np.asarray(im).astype(float); r=(x/fit_bg(x,mask_fn(x))).clip(0,1.12)
-    l=r.min(2,keepdims=True); t=((l-.84)/.1).clip(0,1); r=r+(1-r)*t*t*(3-2*t)   # near-backdrop pixels become our backdrop
+    x=np.asarray(im).astype(float); r=(x/fit_bg(x,mask_fn(x))).clip(0,hi)
+    l=r.min(2,keepdims=True); t=((l-lo)/.1).clip(0,1); r=r+(1-r)*t*t*(3-2*t)   # near-backdrop pixels become our backdrop
     h,w=r.shape[:2]; f=int(min(w,h)*feather); e=np.minimum.reduce(np.broadcast_arrays(np.arange(w)[None,:],np.arange(w)[::-1][None,:],np.arange(h)[:,None],np.arange(h)[::-1][:,None])).clip(0,f)/f
     r=1+(r-1)*(e*e*(3-2*e))[...,None]
     X=round((bx+bw/2)*W-w/2); Y=round((by+bh/2)*H-h/2); o=np.asarray(bg).astype(float).copy(); y0,x0=max(Y,0),max(X,0); y1,x1=min(Y+h,H),min(X+w,W); o[y0:y1,x0:x1]*=r[y0-Y:y1-Y,x0-X:x1-X]
